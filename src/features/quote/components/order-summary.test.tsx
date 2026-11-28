@@ -48,7 +48,7 @@ describe('OrderSummary', () => {
         items={[item]}
       />,
     )
-    expect(html).toContain('(-) 00.00')
+    expect(html).toContain('(-) 0 ETH')
     expect(html).toContain('Esgotado: Emerald Ape #042.')
   })
 })

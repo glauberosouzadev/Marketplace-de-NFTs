@@ -82,7 +82,7 @@ export function AuthFormLogin({ expiredId, onSuccess }: AuthFormLoginProps) {
         <p role="alert" className="text-destructive text-center text-sm empty:hidden">
           {formError}
         </p>
-        <Button type="submit" disabled={isPending} className="mt-3 w-full rounded-xl lg:rounded-md">
+        <Button type="submit" disabled={isPending} className="mt-6 w-full rounded-xl lg:rounded-md">
           Entrar
         </Button>
       </form>

@@ -4,6 +4,7 @@ import type { NftSummary } from '@/contracts'
 import { loginHref } from '@/contracts/search'
 import { useSession } from '@/features/session/queries'
 import { cn } from '@/lib/cn'
+import { useMediaQuery } from '@/lib/use-media-query'
 import { useIsFavorite } from '../queries'
 import { useToggleFavorite } from '../mutations'
 
@@ -27,13 +28,14 @@ interface FavoriteButtonProps {
 /** Visitante vai ao login e volta à página atual; nada é gravado antes (FR-14). */
 export function FavoriteButton({ nft, className }: FavoriteButtonProps) {
   const router = useRouter()
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
   const uid = useSession().data?.id
   const favorite = useIsFavorite(nft.id)
   const toggle = useToggleFavorite(uid ?? '')
 
   const onClick = () => {
     const click = resolveFavoriteClick(uid, favorite, router.state.location.href)
-    if (click.kind === 'login') void router.navigate({ href: click.href })
+    if (click.kind === 'login') void router.navigate({ href: click.href, resetScroll: !isDesktop })
     else toggle.mutate({ nft, favorite: click.favorite })
   }
 

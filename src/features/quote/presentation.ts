@@ -5,8 +5,8 @@ import { isApiError } from '@/http/normalize-error'
 
 export const CHECKOUT_PATH = '/pagamento'
 
-/** Texto do Figma para desconto ausente; com cupom aplicado mostra o valor da cotação. */
-export const NO_DISCOUNT_TEXT = '(-) 00.00'
+/** Sem cupom o desconto é zero, no mesmo formato do valor com cupom; com cupom aplicado mostra o valor da cotação. */
+export const NO_DISCOUNT_TEXT = '(-) 0 ETH'
 
 export const EMPTY_COUPON_TEXT = 'Digite um código promocional.'
 
@@ -37,3 +37,19 @@ export const hasBlockingIssue = (quote: Quote): boolean => quote.issues.some(isB
 
 export const checkoutHref = (authenticated: boolean): string =>
   authenticated ? CHECKOUT_PATH : loginHref(CHECKOUT_PATH)
+
+export const EMPTY_CART_REASON = 'Adicione ao menos um NFT ao carrinho para finalizar.'
+export const QUOTE_PENDING_REASON = 'Calculando o resumo do pedido.'
+export const QUOTE_UNAVAILABLE_REASON = 'Resumo indisponível. Tente novamente para finalizar.'
+
+/** Motivo do bloqueio quando não há aviso de cotação para descrevê-lo. */
+export function checkoutBlockReason(state: {
+  empty: boolean
+  pending: boolean
+  hasQuote: boolean
+}): string | undefined {
+  if (state.empty) return EMPTY_CART_REASON
+  if (state.pending) return QUOTE_PENDING_REASON
+  if (!state.hasQuote) return QUOTE_UNAVAILABLE_REASON
+  return undefined
+}

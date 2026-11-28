@@ -22,6 +22,7 @@ export default tseslint.config(
       'src/routeTree.gen.ts',
       'playwright-report',
       'test-results',
+      'lighthouse/reports',
     ],
   },
   {
@@ -37,6 +38,10 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       '@typescript-eslint/no-explicit-any': 'error',
     },
+  },
+  {
+    files: ['tools/**/*.mjs'],
+    languageOptions: { ecmaVersion: 2022, globals: globals.node },
   },
   {
     files: ['src/**/*.{ts,tsx}'],

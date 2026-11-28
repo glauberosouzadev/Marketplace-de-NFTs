@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-28",
+  "targets": {
+    "performance": 90,
+    "accessibility": 95,
+    "best-practices": 95,
+    "seo": 90
+  },
+  "versions": {
+    "Lighthouse": "13.6.0",
+    "Chromium": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "Node": "v22.22.3",
+    "SO": "darwin 25.3.0"
+  },
+  "environment": {
+    "CPU": "Apple M2 Pro x10",
+    "Memoria": "16 GB",
+    "Rede/throttling": "padrao do Lighthouse (simulate; mobile 4x CPU, 4G lento; desktop preset)",
+    "URL": "http://localhost:4173",
+    "npm": "10.9.8"
+  },
+  "runsPerCombination": 3,
+  "rows": [
+    {
+      "page": "inicio",
+      "profile": "mobile",
+      "summary": {
+        "runs": 3,
+        "scores": {
+          "performance": 85,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pass": {
+          "performance": false,
+          "accessibility": true,
+          "best-practices": true,
+          "seo": true
+        },
+        "lcp": 4370.751,
+        "cls": 0.0161847606805412,
+        "tbt": 42
+      }
+    },
+    {
+      "page": "inicio",
+      "profile": "desktop",
+      "summary": {
+        "runs": 3,
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pass": {
+          "performance": true,
+          "accessibility": true,
+          "best-practices": true,
+          "seo": true
+        },
+        "lcp": 1002.3728000000001,
+        "cls": 0,
+        "tbt": 0
+      }
+    },
+    {
+      "page": "detalhe",
+      "profile": "mobile",
+      "summary": {
+        "runs": 3,
+        "scores": {
+          "performance": 88,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pass": {
+          "performance": false,
+          "accessibility": true,
+          "best-practices": true,
+          "seo": true
+        },
+        "lcp": 3979.601200000001,
+        "cls": 0,
+        "tbt": 2
+      }
+    },
+    {
+      "page": "detalhe",
+      "profile": "desktop",
+      "summary": {
+        "runs": 3,
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pass": {
+          "performance": true,
+          "accessibility": true,
+          "best-practices": true,
+          "seo": true
+        },
+        "lcp": 903.0488,
+        "cls": 0,
+        "tbt": 0
+      }
+    }
+  ]
+}

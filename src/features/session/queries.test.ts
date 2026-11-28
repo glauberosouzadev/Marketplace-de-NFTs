@@ -49,6 +49,13 @@ describe('sessionQuery', () => {
     expect(client.getQueryData(queryKeys.session())).toEqual(user)
   })
 
+  it('não repassa o signal à API (cancelamento por unmount não pode derrubar o guard)', async () => {
+    store.set('kurio:session', JSON.stringify({ token: 'tok-1', uid: 'u-1' }))
+    request.mockResolvedValue({ user, expiresAt: '2026-12-01T00:00:00Z' })
+    await createQueryClient().fetchQuery(sessionQuery())
+    expect(request.mock.calls[0]?.[0]).not.toHaveProperty('signal', expect.anything())
+  })
+
   it('não refaz em erro (retry 0) e usa a chave de sessão', () => {
     const options = sessionQuery()
     expect(options.retry).toBe(0)

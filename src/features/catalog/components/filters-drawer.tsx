@@ -41,7 +41,7 @@ export function FiltersDrawer() {
         <button
           type="button"
           aria-label="Filtros"
-          className="bg-primary-gradient text-primary-foreground focus-visible:ring-ring focus-visible:ring-offset-background grid size-[50px] shrink-0 place-items-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+          className="bg-primary-gradient text-primary-foreground focus-visible:ring-ring focus-visible:ring-offset-background grid size-11 shrink-0 place-items-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         >
           <SlidersHorizontal aria-hidden className="size-5" />
         </button>

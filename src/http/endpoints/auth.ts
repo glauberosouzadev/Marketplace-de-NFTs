@@ -9,8 +9,12 @@ export function login(body: LoginRequest): Promise<AuthResponse> {
   return request<AuthResponse>({ method: 'POST', url: '/auth/login', data: body })
 }
 
-export function getSession(signal: AbortSignal): Promise<SessionResponse> {
-  return request<SessionResponse>({ method: 'GET', url: '/auth/session', signal })
+export function getSession(signal?: AbortSignal): Promise<SessionResponse> {
+  return request<SessionResponse>({
+    method: 'GET',
+    url: '/auth/session',
+    ...(signal && { signal }),
+  })
 }
 
 export function logout(): Promise<void> {

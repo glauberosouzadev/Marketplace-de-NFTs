@@ -11,8 +11,12 @@ export function TabBar() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="bg-card fixed inset-x-0 bottom-0 z-40 grid h-[84px] grid-cols-5 items-center rounded-t-3xl px-4 lg:hidden"
+      className="bg-card fixed inset-x-0 bottom-0 z-40 grid h-24 grid-cols-5 items-center rounded-t-[40px] px-4 lg:hidden"
     >
+      <span
+        aria-hidden
+        className="bg-background pointer-events-none absolute top-0 left-1/2 size-[88px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+      />
       <Link
         to="/"
         aria-label="Início"
@@ -38,7 +42,7 @@ export function TabBar() {
       </Link>
       <OutOfScopeButton
         aria-label="Ação rápida"
-        className="bg-primary-gradient text-primary-foreground focus-visible:ring-ring focus-visible:ring-offset-background relative -top-8 size-16 place-self-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+        className="bg-primary-gradient text-primary-foreground focus-visible:ring-ring focus-visible:ring-offset-background relative -top-12 size-16 place-self-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
       >
         <ScanLine aria-hidden className="mx-auto size-7" />
       </OutOfScopeButton>

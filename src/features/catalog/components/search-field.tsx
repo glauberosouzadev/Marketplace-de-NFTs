@@ -86,7 +86,7 @@ export function SearchField({ placeholder, className, focusOnMount, onEscape }: 
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={onKeyDown}
         onBlur={flush}
-        className="bg-card pl-11"
+        className="bg-card max-lg:h-11 max-lg:border-transparent pl-11"
       />
     </div>
   )

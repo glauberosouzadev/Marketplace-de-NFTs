@@ -13,7 +13,7 @@ function NftDetailRoute() {
       nftId={nftId}
       editionId={edition}
       onEditionChange={(id) =>
-        void navigate({ search: (prev) => ({ ...prev, edition: id }), replace: true })
+        void navigate({ search: (prev) => ({ ...prev, edition: id }), replace: true, resetScroll: false })
       }
     />
   )

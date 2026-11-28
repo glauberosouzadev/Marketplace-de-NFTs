@@ -16,6 +16,8 @@ export const facetsQuery = (params: FacetsQuery) =>
     queryKey: queryKeys.facets(params),
     queryFn: ({ signal }) => getFacets(params, signal),
     staleTime: 60_000,
+    // Mantém a lista montada ao trocar o rascunho: o skeleton encolhia o drawer e zerava o scroll.
+    placeholderData: keepPreviousData,
   })
 
 export const featuredQuery = () =>

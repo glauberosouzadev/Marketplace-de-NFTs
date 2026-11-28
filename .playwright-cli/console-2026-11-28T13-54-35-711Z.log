@@ -1,0 +1,506 @@
+[   16236ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[   16340ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[   16340ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[   16340ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[   16340ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[   16340ms] [LOG] Client ID: %s (%s) 50655b0c-776a-4886-a8c9-624b6d6b410e top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[   16357ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[   16358ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[   16358ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[   16359ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[   16651ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   16651ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   16651ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   16651ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   16651ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   16651ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   16651ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   16651ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   16651ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   16652ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   16652ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   16652ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   21484ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[   21522ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[   21522ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[   21522ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[   21522ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[   21522ms] [LOG] Client ID: %s (%s) aab9b776-941b-43e2-8022-4f10d192a7c1 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[   21526ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[   21526ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[   21526ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[   21527ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[   21756ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   21757ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   21757ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   21757ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   21757ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   21757ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   21757ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   21757ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   21757ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   21758ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   21758ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   21758ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   23862ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   23862ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   23862ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …","count":0}],"price":{"min":"0.29","max":"6.5"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   23863ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   23863ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   23863ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…,"page":1,"pageSize":12,"total":5,"totalPages":1}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   27937ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[   28006ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[   28006ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[   28006ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[   28006ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[   28006ms] [LOG] Client ID: %s (%s) c355db63-26e9-4575-957c-251598c4ce21 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[   28010ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[   28011ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[   28011ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[   28011ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[   28240ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   28240ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   28240ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   28241ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   28241ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   28241ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   28241ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   28241ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   28241ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   28241ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   28241ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   28241ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   30334ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   30335ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   30335ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …","count":0}],"price":{"min":"0.29","max":"6.5"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   30335ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   30335ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   30335ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…,"page":1,"pageSize":12,"total":5,"totalPages":1}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   42565ms] [ERROR] React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+%s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ CatalogPage 1. useContext                 useContext
+2. useCallback                useCallback
+3. useContext                 useContext
+4. useContext                 useContext
+5. useRef                     useRef
+6. useCallback                useCallback
+7. useCallback                useCallback
+8. useRef                     useRef
+9. useMemo                    useMemo
+10. useSyncExternalStore      useSyncExternalStore
+11. useEffect                 useEffect
+12. useDebugValue             useDebugValue
+13. useContext                useContext
+14. useCallback               useCallback
+15. useContext                useContext
+16. useContext                useRef
+ @ http://127.0.0.1:5174/@vite/client:363
+[   42569ms] [ERROR] %o
+
+%s
+
+%s
+ TypeError: Cannot read properties of undefined (reading 'hasValue')
+    at memoizedSelector (http://127.0.0.1:5174/node_modules/.vite/deps/@tanstack_react-router.js?v=89c7b36e:5572:38)
+    at http://127.0.0.1:5174/node_modules/.vite/deps/@tanstack_react-router.js?v=89c7b36e:5587:13
+    at updateSyncExternalStore (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:4724:35)
+    at Object.useSyncExternalStore (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:14588:12)
+    at exports.useSyncExternalStore (http://127.0.0.1:5174/node_modules/.vite/deps/react-CMum_NdB.js?v=cc1ace69:772:31)
+    at exports.useSyncExternalStoreWithSelector (http://127.0.0.1:5174/node_modules/.vite/deps/@tanstack_react-router.js?v=89c7b36e:5597:16)
+    at useSelector (http://127.0.0.1:5174/node_modules/.vite/deps/@tanstack_react-router.js?v=89c7b36e:5642:67)
+    at useRouterState (http://127.0.0.1:5174/node_modules/.vite/deps/@tanstack_react-router.js?v=89c7b36e:7195:9)
+    at useCatalogSearch (http://127.0.0.1:5174/src/features/catalog/use-catalog-search.ts?t=1795874118208:10:17)
+    at CatalogPage (http://127.0.0.1:5174/src/features/catalog/catalog-page.tsx?t=1795874118208:37:29) The above error occurred in the <CatalogPage> component. React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary. @ http://127.0.0.1:5174/@vite/client:363
+[   42570ms] [WARNING] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute! @ http://127.0.0.1:5174/@vite/client:363
+[   42570ms] [WARNING] Warning: TypeError: Cannot read properties of undefined (reading 'hasValue')
+    at memoizedSelector (http://127.0.0.1:5174/node_modules/.vite/deps/@tanstack_react-router.js?v=89c7b36e:5572:38)
+    at http://127.0.0.1:5174/node_modules/.vite/deps/@tanstack_react-router.js?v=89c7b36e:5587:13
+    at updateSyncExternalStore (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:4724:35)
+    at Object.useSyncExternalStore (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:14588:12)
+    at exports.useSyncExternalStore (http://127.0.0.1:5174/node_modules/.vite/deps/react-CMum_NdB.js?v=cc1ace69:772:31)
+    at exports.useSyncExternalStoreWithSelector (http://127.0.0.1:5174/node_modules/.vite/deps/@tanstack_react-router.js?v=89c7b36e:5597:16)
+    at useSelector (http://127.0.0.1:5174/node_modules/.vite/deps/@tanstack_react-router.js?v=89c7b36e:5642:67)
+    at useRouterState (http://127.0.0.1:5174/node_modules/.vite/deps/@tanstack_react-router.js?v=89c7b36e:7195:9)
+    at useCatalogSearch (http://127.0.0.1:5174/src/features/catalog/use-catalog-search.ts?t=1795874118208:10:17)
+    at CatalogPage (http://127.0.0.1:5174/src/features/catalog/catalog-page.tsx?t=1795874118208:37:29) @ http://127.0.0.1:5174/@vite/client:363
+[   42771ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   42771ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   42771ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   42834ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   42834ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   42834ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   53013ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[   53014ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[   55321ms] [ERROR] %o
+
+%s
+
+%s
+ ReferenceError: useRouterState is not defined
+    at CatalogPage (http://127.0.0.1:5174/src/features/catalog/catalog-page.tsx?t=1795874130968:60:15)
+    at Object.react_stack_bottom_frame (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:14133:12)
+    at renderWithHooks (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:4398:19)
+    at updateFunctionComponent (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:5769:16)
+    at beginWork (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:6385:20)
+    at runWithFiberInDEV (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:942:66)
+    at performUnitOfWork (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:9142:92)
+    at workLoopSync (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:9038:37)
+    at renderRootSync (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:9022:6)
+    at performWorkOnRoot (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:8709:27) The above error occurred in the <CatalogPage> component. React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary. @ http://127.0.0.1:5174/@vite/client:363
+[   55321ms] [WARNING] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute! @ http://127.0.0.1:5174/@vite/client:363
+[   55321ms] [WARNING] Warning: ReferenceError: useRouterState is not defined
+    at CatalogPage (http://127.0.0.1:5174/src/features/catalog/catalog-page.tsx?t=1795874130968:60:15)
+    at Object.react_stack_bottom_frame (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:14133:12)
+    at renderWithHooks (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:4398:19)
+    at updateFunctionComponent (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:5769:16)
+    at beginWork (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:6385:20)
+    at runWithFiberInDEV (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:942:66)
+    at performUnitOfWork (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:9142:92)
+    at workLoopSync (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:9038:37)
+    at renderRootSync (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:9022:6)
+    at performWorkOnRoot (http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:8709:27) @ http://127.0.0.1:5174/@vite/client:363
+[   62353ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   62353ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   62353ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   62353ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[   62353ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[   62354ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…,"page":1,"pageSize":12,"total":5,"totalPages":1}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[   67844ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:5174/src/features/catalog/catalog-page.tsx?t=1795874143539:0
+[   67844ms] [ERROR] [vite] Failed to reload /src/features/catalog/catalog-page.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5174/@vite/client:363
+[   74787ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[   74816ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[   74816ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[   74816ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[   74816ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[   74816ms] [LOG] Client ID: %s (%s) 0a81e633-250d-478f-ad21-76ead626f320 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[   74821ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[   74821ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[   74821ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[   74822ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[   74831ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:5174/src/features/catalog/catalog-page.tsx?t=1795874143539:0
+[   74871ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[   74905ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[   74905ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[   74905ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[   74905ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[   74905ms] [LOG] Client ID: %s (%s) 556b8d63-d47c-49db-99d1-ab8dd6795c61 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[   74909ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[   74909ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[   74909ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[   74909ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[   74919ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:5174/src/features/catalog/catalog-page.tsx?t=1795874143539:0
+[   74927ms] [ERROR] %o
+
+%s
+
+%s
+ TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5174/src/routes/index.tsx?t=1795874143539&tsr-split=component The above error occurred in the <Lazy> component. React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary. @ http://127.0.0.1:5174/@vite/client:363
+[   74928ms] [WARNING] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute! @ http://127.0.0.1:5174/@vite/client:363
+[   74928ms] [WARNING] Warning: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5174/src/routes/index.tsx?t=1795874143539&tsr-split=component @ http://127.0.0.1:5174/@vite/client:363
+[   99911ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[   99911ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  114534ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  114564ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  114564ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  114564ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  114564ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  114564ms] [LOG] Client ID: %s (%s) 850ad723-bfb3-4588-81d6-3d9a79c47eca top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  114570ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  114570ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  114570ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  114570ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  114581ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:5174/src/features/catalog/catalog-page.tsx?t=1795874143539:0
+[  114589ms] [ERROR] %o
+
+%s
+
+%s
+ TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5174/src/routes/index.tsx?t=1795874143539&tsr-split=component The above error occurred in the <Lazy> component. React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary. @ http://127.0.0.1:5174/@vite/client:363
+[  114589ms] [WARNING] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute! @ http://127.0.0.1:5174/@vite/client:363
+[  114590ms] [WARNING] Warning: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5174/src/routes/index.tsx?t=1795874143539&tsr-split=component @ http://127.0.0.1:5174/@vite/client:363
+[  139572ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  139573ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  149975ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  150004ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  150004ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  150004ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  150004ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  150004ms] [LOG] Client ID: %s (%s) 9327c53c-adfa-4373-bdfe-42b8931aef12 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  150010ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  150010ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  150010ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  150011ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  150021ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:5174/src/features/catalog/catalog-page.tsx?t=1795874143539:0
+[  150030ms] [ERROR] %o
+
+%s
+
+%s
+ TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5174/src/routes/index.tsx?t=1795874143539&tsr-split=component The above error occurred in the <Lazy> component. React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary. @ http://127.0.0.1:5174/@vite/client:363
+[  150030ms] [WARNING] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute! @ http://127.0.0.1:5174/@vite/client:363
+[  150031ms] [WARNING] Warning: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5174/src/routes/index.tsx?t=1795874143539&tsr-split=component @ http://127.0.0.1:5174/@vite/client:363
+[  175012ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  175012ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  186040ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  186069ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  186069ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  186069ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  186069ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  186069ms] [LOG] Client ID: %s (%s) cebd03be-cdbf-4947-96ed-a61d7fdd264c top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  186075ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  186075ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  186075ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  186075ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  186085ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:5174/src/features/catalog/catalog-page.tsx?t=1795874143539:0
+[  186094ms] [ERROR] %o
+
+%s
+
+%s
+ TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5174/src/routes/index.tsx?t=1795874143539&tsr-split=component The above error occurred in the <Lazy> component. React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary. @ http://127.0.0.1:5174/@vite/client:363
+[  186094ms] [WARNING] Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute! @ http://127.0.0.1:5174/@vite/client:363
+[  186094ms] [WARNING] Warning: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5174/src/routes/index.tsx?t=1795874143539&tsr-split=component @ http://127.0.0.1:5174/@vite/client:363
+[  211077ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  211078ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  226343ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  226373ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  226373ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  226373ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  226373ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  226373ms] [LOG] Client ID: %s (%s) ddb9b634-7643-490e-8b45-188a8a7b8c90 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  226379ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  226379ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  226379ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  226379ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  226622ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  226622ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  226622ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  226622ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  226622ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  226622ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  226622ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  226622ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  226622ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  226623ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  226623ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  226623ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  230970ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  230997ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  230997ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  230997ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  230997ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  230997ms] [LOG] Client ID: %s (%s) af0ab513-3104-4584-b0c6-26a515e2d9b8 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  231000ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  231001ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  231001ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  231001ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  231235ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  231235ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  231235ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  231235ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  231236ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  231236ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  231236ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  231236ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  231236ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  231236ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  231236ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  231236ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  233519ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  233519ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  233519ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …","count":0}],"price":{"min":"0.29","max":"6.5"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  233519ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  233519ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  233520ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…,"page":1,"pageSize":12,"total":5,"totalPages":1}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  234640ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  234668ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  234668ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  234668ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  234668ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  234668ms] [LOG] Client ID: %s (%s) 8cabd675-abfc-42fe-9c45-71d37310f3f1 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  234671ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  234672ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  234672ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  234672ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  234902ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  234902ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  234902ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  234902ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  234902ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  234902ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  234903ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  234903ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  234903ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  234903ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  234903ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  234903ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  237745ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  237745ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  237745ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …","count":0}],"price":{"min":"0.29","max":"6.5"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  238849ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  238878ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  238878ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  238878ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  238878ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  238878ms] [LOG] Client ID: %s (%s) 2bfb0171-3f30-4237-b4f1-d0dd9d0e9a46 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  238882ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  238882ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  238882ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  238882ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  239087ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  239087ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  239087ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  239261ms] [LOG] Request {url: URL, method: POST, headers: Object, body: {"network":"ethereum"}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  239262ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  239262ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"quote-63457438-9aa8-482d-bffc-c5c2b6db2f37"…nt":"0","networkFee":"0","total":"0","issues":[]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  240654ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  240654ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  240654ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  240655ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  240655ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  240655ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  240673ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  240673ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  240673ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  240673ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  240674ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  240674ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  249734ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  249760ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  249760ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  249760ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  249760ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  249760ms] [LOG] Client ID: %s (%s) d9eb2fe6-ed5b-422d-8877-d39029715dba top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  249763ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  249764ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  249764ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  249764ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  249999ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  249999ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  249999ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  249999ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  249999ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  249999ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  249999ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  250000ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  250000ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  250000ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  250000ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  250000ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  252912ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  252912ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  252913ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …","count":0}],"price":{"min":"0.29","max":"6.5"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  266825ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  266855ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  266855ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  266855ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  266855ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  266855ms] [LOG] Client ID: %s (%s) 3904809c-358e-440b-a0e9-0324587ddf2c top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  266860ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  266860ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  266860ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  266861ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  267100ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  267100ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  267100ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  267100ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  267100ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  267100ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  267100ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  267100ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  267100ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  267101ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  267101ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  267101ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  275833ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  275860ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  275860ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  275860ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  275860ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  275860ms] [LOG] Client ID: %s (%s) a277c1ba-656b-45a8-abca-7047f3026361 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  275864ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  275864ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  275864ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  275864ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  276094ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  276094ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  276094ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  276094ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  276095ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  276095ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  276095ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  276095ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  276095ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  276095ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  276095ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  276095ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  290229ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  290256ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  290256ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  290256ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  290256ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  290256ms] [LOG] Client ID: %s (%s) abfe218a-75be-417c-88f8-8e2a7f513773 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  290260ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  290260ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  290260ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  290260ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  290492ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  290492ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  290492ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  290492ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  290492ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  290492ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  290493ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  290493ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  290493ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  290493ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  290493ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  290493ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  297754ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  297780ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  297780ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  297780ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  297780ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  297780ms] [LOG] Client ID: %s (%s) 30c224f2-1e5e-4026-9d22-75a6fcd9e847 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  297784ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  297784ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  297784ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  297784ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  298015ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  298015ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  298015ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  298015ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  298015ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  298015ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  298016ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  298016ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  298016ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  298016ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  298016ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  298016ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  304897ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5174/node_modules/.vite/deps/react-dom_client.js?v=8e98e9ee:15794
+[  304924ms] [LOG] %cDocumentation: %chttps://mswjs.io/docs font-weight:bold font-weight:normal @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3446
+[  304924ms] [LOG] Found an issue? https://github.com/mswjs/msw/issues @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3447
+[  304924ms] [LOG] Worker script URL: http://127.0.0.1:5174/mockServiceWorker.js @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3448
+[  304924ms] [LOG] Worker scope: http://127.0.0.1:5174/ @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3449
+[  304924ms] [LOG] Client ID: %s (%s) c5ab28a0-a034-4796-9b66-3b24a556c3e9 top-level @ http://127.0.0.1:5174/node_modules/.vite/deps/msw_browser.js?v=ed13e450:3450
+[  304928ms] [LOG] Client: WebSocketOverride @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2902
+[  304928ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  304928ms] [LOG] MessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2936
+[  304928ms] [LOG] CancelableMessageEvent @ http://127.0.0.1:5174/node_modules/.vite/deps/storeResponseCookies-ZCOMwIAy.js?v=cc1ace69:2922
+[  305159ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  305159ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  305159ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"id":"cart-guest:a6922c4d-8514-41a7-8595-6dfe02c5…4-41a7-8595-6dfe02c553a2","items":[],"version":0}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  305160ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  305160ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  305160ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…rom":"0.69","version":1,"previousPrice":"0.99"}]}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  305160ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  305160ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  305160ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"collections":[{"id":"arte-digital","name":"Arte …"count":11}],"price":{"min":"0.02","max":"12.3"}}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  305160ms] [LOG] Request {url: URL, method: GET, headers: Object, body: } @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:407
+[  305160ms] [LOG] Handler: HttpHandler @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:408
+[  305160ms] [LOG] Response {status: 200, statusText: OK, headers: Object, body: {"items":[{"id":"nft-001","name":"Emerald Ape #042…"page":1,"pageSize":12,"total":48,"totalPages":4}} @ http://127.0.0.1:5174/node_modules/.vite/deps/msw.js?v=ce2409c7:409
+[  313386ms] [LOG] [vite] server connection lost. Polling for restart... @ http://127.0.0.1:5174/@vite/client:1077

@@ -119,6 +119,13 @@ describe('GET /nfts', () => {
     expect(((await res.json()) as ErrorEnvelope).code).toBe('VALIDATION')
   })
 
+  it('S-01: catálogo vazio devolve lista sem itens', async () => {
+    activateScenario('S-01')
+    const body = (await (await get('/nfts')).json()) as { items: unknown[]; total: number }
+    expect(body.items).toEqual([])
+    expect(body.total).toBe(0)
+  })
+
   it('S-03: falha transitória nas primeiras chamadas, sem alterar o handler', async () => {
     activateScenario('S-03')
     const res = await get('/nfts')

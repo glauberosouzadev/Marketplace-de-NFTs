@@ -59,7 +59,8 @@ const linkClass = `rounded-sm text-left text-sm hover:text-price ${focusClass}`
 
 function WalletBadges() {
   return (
-    <p
+    <div
+      role="group"
       aria-label="Carteiras compatíveis: MetaMask, WalletConnect, Coinbase"
       className="border-border bg-surface-strong text-price flex w-fit items-center gap-3 rounded-md border px-3 py-1 text-[9px] font-bold"
     >
@@ -69,7 +70,7 @@ function WalletBadges() {
           {w}
         </span>
       ))}
-    </p>
+    </div>
   )
 }
 
@@ -97,8 +98,7 @@ export function Footer() {
             </h2>
             <div className="mt-4 flex h-10">
               <OutOfScopeButton
-                aria-label="E-mail da newsletter"
-                className={`bg-surface-strong text-price/70 min-w-0 flex-1 truncate px-3 text-left text-xs ${focusClass}`}
+                className={`bg-surface-strong text-muted-foreground min-w-0 flex-1 truncate px-3 text-left text-xs ${focusClass}`}
               >
                 digite seu e-mail...
               </OutOfScopeButton>

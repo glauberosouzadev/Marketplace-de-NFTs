@@ -226,7 +226,7 @@ test.describe('@main @responsive E2E-08 perfil, avatar e senha', () => {
       expect(stored).not.toContain(NEW_PASSWORD)
       expect(stored).not.toContain(ANA.password)
 
-      // Sem "Sair" no cabeçalho mobile (FR-43): encerra a sessão removendo a chave.
+      // Encerra a sessão removendo a chave, sem passar pela UI.
       await page.evaluate(() => localStorage.removeItem('kurio:session'))
       await login(page, ANA.email, NEW_PASSWORD)
     })
