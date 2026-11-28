@@ -10,7 +10,7 @@ import {
 const PENDING = 'Aguardando confirmação do pagamento…'
 const REJECTED = 'Pagamento recusado. Seus itens continuam no carrinho.'
 const DISCONNECTED = 'A carteira foi desconectada. Conecte-a novamente para confirmar a compra.'
-/** `VITE_HTTP_TIMEOUT_MS` do build; o mock de S-08 segura a resposta por mais que isso. */
+/** `VITE_HTTP_TIMEOUT_MS` do build; o mock segura a resposta por mais que isso. */
 const HTTP_TIMEOUT_MS = 5000
 
 const confirm = (page: Page) => page.getByRole('button', { name: 'Confirmar compra' })
@@ -93,7 +93,7 @@ test.describe('@main E2E-07 recusa, clique repetido e timeout com o mesmo pedido
     expect(await keys()).toHaveLength(1)
     await expect(pending(page)).toHaveCount(0)
 
-    // Só o avanço do relógio falso dispara o abort e o retry (TSD-13 item 6).
+    // Só o avanço do relógio falso dispara o abort e o retry.
     await expect(async () => {
       await page.clock.runFor(500)
       await expect(pending(page)).toBeVisible({ timeout: 100 })

@@ -14,12 +14,8 @@ import type {
   Wallet,
   WalletConnection,
   WalletProvider,
-  WalletSlot,
 } from './entities'
 
-/** Tipos de request/response de todos os endpoints (TSD-03). Só tipos. */
-
-// Auth
 export interface RegisterRequest {
   username: string
   email: string
@@ -48,7 +44,6 @@ export interface SessionResponse {
   expiresAt: IsoDate
 }
 
-// Catálogo
 export type NftTab = 'all' | 'new' | 'trending'
 export type NftSort = 'recent' | 'price_asc' | 'price_desc'
 
@@ -83,12 +78,10 @@ export interface FeaturedResponse {
 }
 export type GetNftResponse = Nft
 
-// Favoritos
 export interface ListFavoritesResponse {
   items: Array<Pick<Favorite, 'nftId' | 'createdAt'> & { nft: NftSummary }>
 }
 
-// Carrinho
 export type CartResponse = Cart
 export interface AddCartItemRequest {
   nftId: string
@@ -102,13 +95,11 @@ export interface CouponRequest {
   code: string
 }
 
-// Cotação
 export interface QuoteRequest {
   network?: Network
 }
 export type QuoteResponse = Quote
 
-// Carteiras
 export interface WalletsResponse {
   primary: Wallet | null
   secondary: Wallet | null
@@ -125,9 +116,6 @@ export interface UpsertWalletRequest {
   secondaryRef?: string
   referralCode?: string
 }
-export interface UpsertWalletParams {
-  slot: WalletSlot
-}
 export interface CreateWalletConnectionRequest {
   walletId: string
   provider: WalletProvider
@@ -135,7 +123,6 @@ export interface CreateWalletConnectionRequest {
 }
 export type WalletConnectionResponse = WalletConnection
 
-// Pedidos
 export interface CreateOrderRequest {
   quoteId: string
   quoteFingerprint: string
@@ -144,13 +131,11 @@ export interface CreateOrderRequest {
   network: Network
   collector: Collector
 }
-/** Header obrigatório em `POST /orders`. */
 export interface CreateOrderHeaders {
   'Idempotency-Key': string
 }
 export type OrderResponse = Order
 
-// Perfil
 export type ProfileResponse = Profile
 export interface UpdateProfileRequest {
   displayName: string
@@ -159,7 +144,7 @@ export interface UpdateProfileRequest {
   ensName: string
   walletNickname: string
 }
-/** Corpo multipart de `PUT /me/avatar`: PNG/JPEG/WebP, até 2 MB (Q-28). */
+/** Corpo multipart de `PUT /me/avatar`: PNG/JPEG/WebP, até 2 MB. */
 export interface UploadAvatarRequest {
   file: File | Blob
 }

@@ -4,7 +4,6 @@ import { buildNfts } from '../fixtures/nfts'
 import { USERS, WALLETS, WALLET_CONNECTIONS } from '../fixtures/users'
 import { SCHEMA_VERSION, type DbState } from './types'
 
-/** Seed determinístico: duas chamadas devolvem dados idênticos e independentes (cópias novas). */
 export function buildSeed(): DbState {
   return {
     users: USERS.map((u) => ({ ...u })),

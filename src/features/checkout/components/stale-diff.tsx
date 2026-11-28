@@ -8,7 +8,6 @@ interface StaleDiffProps {
   onAccept: () => void
 }
 
-/** FR-31: valores que mudaram desde a revisão (`anterior → atual`); nunca só por cor. */
 export function StaleDiff({ changes, canAccept, onAccept }: StaleDiffProps) {
   return (
     <div className="border-warning flex flex-col gap-3 rounded-3xl border p-4 lg:rounded-md">

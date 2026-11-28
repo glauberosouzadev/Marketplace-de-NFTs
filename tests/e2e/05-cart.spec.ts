@@ -141,7 +141,7 @@ test.describe('@main E2E-05 carrinho, cupom e merge no login', () => {
     await expect(value(page, 'Total')).toHaveText('2.3825 ETH')
   })
 
-  test('login com itens de visitante soma colisões limitadas ao disponível e anuncia o ajuste (Q-19)', async ({
+  test('login com itens de visitante soma colisões limitadas ao disponível e anuncia o ajuste', async ({
     page,
   }) => {
     // Visitante 1: 2 de Emerald Ape; o login leva a linha para o carrinho da Ana.

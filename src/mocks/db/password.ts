@@ -1,4 +1,3 @@
-/** Hash de senha com `crypto.subtle` (PBKDF2-SHA256). Só hash + salt trafegam; nunca a senha. */
 const ITERATIONS = 100_000
 const encoder = new TextEncoder()
 

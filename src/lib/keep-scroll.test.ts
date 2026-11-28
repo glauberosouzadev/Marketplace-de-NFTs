@@ -11,7 +11,11 @@ function fakeRouter(href: string) {
       return () => handlers.delete(fn)
     }),
   }
-  return { router: router as unknown as AnyRouter, handlers, set: (h: string) => (router.state.location.href = h) }
+  return {
+    router: router as unknown as AnyRouter,
+    handlers,
+    set: (h: string) => (router.state.location.href = h),
+  }
 }
 
 describe('keepScroll', () => {

@@ -12,10 +12,7 @@ export interface GuardContext {
 const toLogin = (href: string, expired = false) =>
   redirect({ href: loginHref(href, expired ? 'expired' : undefined), replace: true })
 
-/**
- * Guard das rotas privadas (SDD-03, FR-46). 401 conta como "sem sessão"; rede, timeout e 5xx
- * propagam como erro de rota.
- */
+/** 401 conta como "sem sessão"; rede, timeout e 5xx propagam como erro de rota. */
 export async function requireSession(
   context: GuardContext,
   location: { href: string },

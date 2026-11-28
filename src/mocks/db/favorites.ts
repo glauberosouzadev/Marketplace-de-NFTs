@@ -1,7 +1,6 @@
 import type { Favorite } from '@/contracts'
 import { mutateDb } from './store'
 
-/** Idempotente: repetir não duplica nem altera o createdAt original. */
 export function addFavorite(userId: string, nftId: string): void {
   mutateDb((db) => {
     if (db.favorites.some((f) => f.userId === userId && f.nftId === nftId)) return
@@ -15,7 +14,6 @@ export function removeFavorite(userId: string, nftId: string): void {
   })
 }
 
-/** Do mais recente para o mais antigo. */
 export function listFavorites(favorites: readonly Favorite[], userId: string): Favorite[] {
   return favorites
     .filter((f) => f.userId === userId)

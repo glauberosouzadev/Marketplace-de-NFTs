@@ -8,7 +8,7 @@ import {
   type CheckoutStatus,
 } from './checkout-machine'
 
-/** Dados não sensíveis preenchidos no pagamento (0046). Nunca senha ou token. */
+/** Dados não sensíveis preenchidos no pagamento Nunca senha ou token. */
 export interface CheckoutFields {
   walletId: string | null
   provider: WalletProvider | null
@@ -74,7 +74,6 @@ export const emptyCheckoutDraft = (): CheckoutDraft => ({
 export const serializeCheckoutDraft = (uid: string, draft: CheckoutDraft): string =>
   JSON.stringify({ v: DRAFT_VERSION, uid, ...draft })
 
-/** `null` se ausente, corrompido ou de outro usuário (SDD-07). */
 export function parseCheckoutDraft(raw: string | null, uid: string): CheckoutDraft | null {
   if (raw === null) return null
   let json: unknown
@@ -89,7 +88,6 @@ export function parseCheckoutDraft(raw: string | null, uid: string): CheckoutDra
   return v === DRAFT_VERSION && owner === uid ? draft : null
 }
 
-/** Restaura o contexto do usuário; o que não for dele (ou for inválido) é descartado. */
 export function loadCheckoutDraft(uid: string): CheckoutDraft {
   const raw = getCheckoutDraft(uid)
   const draft = parseCheckoutDraft(raw, uid)

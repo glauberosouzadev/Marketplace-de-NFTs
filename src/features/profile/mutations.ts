@@ -11,7 +11,7 @@ function patchSessionUser(
   avatarUrl?: string,
 ): void {
   client.setQueryData<User | null>(queryKeys.session(), (user) => {
-    // Outro usuário pode ter entrado antes da resposta (RN-12/NFR-09).
+    // Outro usuário pode ter entrado antes da resposta.
     if (!user || user.id !== uid) return user
     const next: User = { ...user, ...patch }
     delete next.avatarUrl
@@ -20,7 +20,7 @@ function patchSessionUser(
   })
 }
 
-/** Perfil e carteiras compartilham o apelido da carteira (Q-09). */
+/** Perfil e carteiras compartilham o apelido da carteira. */
 function invalidateProfileAndWallets(client: QueryClient, uid: string) {
   return Promise.all([
     client.invalidateQueries({ queryKey: queryKeys.profile(uid) }),

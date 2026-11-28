@@ -11,7 +11,7 @@ import { add, applyBps, mulInt, parse, sub, toString, ZERO } from '@/contracts/d
 import { NETWORK_FEES } from '../fixtures/networks'
 import type { DbState, MockCoupon } from './types'
 
-export type CouponStatus = QuoteCoupon['status']
+type CouponStatus = QuoteCoupon['status']
 
 export interface CouponCheck {
   status: CouponStatus
@@ -23,7 +23,7 @@ export function checkCoupon(
   code: string,
   now: number,
 ): CouponCheck {
-  const coupon = coupons.find((c) => c.code === code)
+  const coupon = coupons.find((c) => c.code.toLowerCase() === code.trim().toLowerCase())
   if (!coupon || !coupon.active) return { status: 'invalid' }
   if (Date.parse(coupon.expiresAt) <= now) return { status: 'expired', coupon }
   return { status: 'applied', coupon }
@@ -80,8 +80,7 @@ export async function sha256Hex(text: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-export const fingerprintOf = (input: FingerprintInput): Promise<string> =>
-  sha256Hex(canonicalJson(input))
+const fingerprintOf = (input: FingerprintInput): Promise<string> => sha256Hex(canonicalJson(input))
 
 export async function buildQuote(
   db: DbState,

@@ -1,6 +1,5 @@
 import { Skeleton } from '@/ui/skeleton'
 
-/** Mesmas dimensões do recibo: cabeçalho, faixa de dados, três itens e totais. */
 export function ReceiptSkeleton() {
   return (
     <div role="status" aria-label="Carregando recibo" className="flex flex-col">

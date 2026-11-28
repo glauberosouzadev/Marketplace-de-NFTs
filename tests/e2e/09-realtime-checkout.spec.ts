@@ -17,7 +17,6 @@ const staleAlert = (page: Page) => page.getByRole('alert').filter({ hasText: STA
 const changes = (page: Page) => page.getByRole('list', { name: 'Valores alterados' })
 const summaryTotal = (page: Page) =>
   page.getByRole('region', { name: 'Seus NFTs' }).locator('dt:text-is("Total") + dd')
-/** Cada aviso polite é um texto dentro da região `status` compartilhada. */
 const priceNotices = (page: Page, name: string) =>
   page.getByRole('status').getByText(`Preço de ${name} mudou:`)
 const ref = ({ nftId, editionId }: CartItemRef) => ({ nftId, editionId })
@@ -96,7 +95,7 @@ test.describe('@main E2E-09 preço e disponibilidade em tempo real durante o che
     ).toContainText('Esgotado')
     await expect(confirm(page)).toBeDisabled()
     await expect(confirm(page)).toHaveAccessibleDescription(STALE)
-    // FR-55: a própria linha do item na revisão fica marcada como esgotada.
+    // A própria linha do item na revisão fica marcada como esgotada.
     const line = page
       .getByRole('list', { name: 'Itens do pedido' })
       .getByRole('listitem')

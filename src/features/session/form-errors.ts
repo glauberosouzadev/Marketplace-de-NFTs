@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import type { FieldValues, Path, UseFormReturn } from 'react-hook-form'
 import type { ApiError, ErrorCode } from '@/contracts'
 import { errorMessage } from '@/http/error-messages'
@@ -12,10 +13,7 @@ function fieldMessage(error: ApiError, field: string, raw: string): string {
   return error.status === 409 && TAKEN_BY_FIELD[field] ? errorMessage(TAKEN_BY_FIELD[field]) : raw
 }
 
-/**
- * Leva `fieldErrors` da API para os campos (foco no primeiro, na ordem de `fields`).
- * Sem erro de campo, devolve a mensagem geral do formulário.
- */
+/** Leva `fieldErrors` aos campos (foco no primeiro); sem erro de campo, devolve a mensagem geral. */
 export function applyApiError<T extends FieldValues>(
   form: Pick<UseFormReturn<T>, 'setError' | 'setFocus'>,
   error: unknown,
@@ -32,4 +30,18 @@ export function applyApiError<T extends FieldValues>(
     })
   form.setFocus(invalid[0] as Path<T>)
   return null
+}
+
+/** O erro geral da API vale para a última submissão: editar qualquer campo o remove. */
+export function useClearFormErrorOnEdit<T extends FieldValues>(
+  form: Pick<UseFormReturn<T>, 'watch'>,
+  clear: () => void,
+): void {
+  const { watch } = form
+  useEffect(() => {
+    const subscription = watch((_values, info) => {
+      if (info.type === 'change') clear()
+    })
+    return () => subscription.unsubscribe()
+  }, [watch, clear])
 }

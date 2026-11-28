@@ -32,7 +32,6 @@ function ProviderBadge({ provider }: { provider: WalletProvider }) {
   )
 }
 
-/** FR-29: provedor (radios) e rede da conexão (select). */
 export function ProviderNetworkPicker({
   provider,
   network,

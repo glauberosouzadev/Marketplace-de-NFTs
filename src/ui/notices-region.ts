@@ -1,7 +1,6 @@
-/** Marca estável da região de avisos (portal em `document.body`, fora dos modais). */
 export const NOTICES_ATTR = 'data-notices'
 
-export function isInsideNotices(target: EventTarget | null): boolean {
+function isInsideNotices(target: EventTarget | null): boolean {
   const element = target as Element | null
   return typeof element?.closest === 'function' && element.closest(`[${NOTICES_ATTR}]`) !== null
 }

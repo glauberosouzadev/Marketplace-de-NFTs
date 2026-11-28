@@ -53,7 +53,7 @@ export const realtimeHandler = ws
     })
   })
 
-// Fecha no transporte: um pacote Socket.IO de disconnect desligaria a reconexão (TSD-04).
+// Fecha no transporte: um pacote Socket.IO de disconnect desligaria a reconexão.
 export function setRealtimeDown(down: boolean): void {
   realtimeDown = down
   if (down) connections.forEach((connection) => connection.close())

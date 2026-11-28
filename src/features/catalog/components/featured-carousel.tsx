@@ -15,7 +15,6 @@ export function FeaturedCarousel({ items, onExplore }: FeaturedCarouselProps) {
   const main = items[current]?.images[0]
   const secondary = count > 1 ? items[stepIndex(current, 1, count)]?.images[0] : undefined
 
-  // Setas nos indicadores (botões): trocam o slide e movem o foco junto.
   const onDotKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
     const delta = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
     if (!delta) return

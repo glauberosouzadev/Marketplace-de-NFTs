@@ -37,7 +37,6 @@ function bearerToken(request: Request): string | undefined {
   return /^Bearer (.+)$/.exec(request.headers.get('Authorization') ?? '')?.[1]
 }
 
-/** Cria a sessão e funde o carrinho do visitante na mesma mutação. */
 function openSession(db: DbState, user: MockUser, guestCartId: string): AuthResponse {
   const session = {
     token: randomHex(32),

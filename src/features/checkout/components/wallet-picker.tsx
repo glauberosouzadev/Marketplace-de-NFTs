@@ -50,7 +50,6 @@ function WalletCard({ wallet, inputId }: { wallet: Wallet; inputId: string }) {
   )
 }
 
-/** FR-28: carteiras cadastradas; sem nenhuma, link para Carteiras. */
 export function WalletPicker({ wallets, selectedId, connected, onSelect }: WalletPickerProps) {
   const groupId = useId()
   const other = wallets.length > 1 ? wallets.find((wallet) => wallet.id !== selectedId) : undefined

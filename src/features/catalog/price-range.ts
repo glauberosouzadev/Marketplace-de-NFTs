@@ -1,9 +1,6 @@
 import { parse } from '@/contracts/decimal'
 
-/**
- * Posição do slider em passos de 0,01 ETH. O inteiro é só um índice de posição:
- * toda conversão de/para string decimal usa bigint (nunca `number` como valor ETH).
- */
+/** Posição do slider em passos de 0,01 ETH: o inteiro é só índice; conversões usam bigint. */
 const STEP = 10n ** 16n
 const DECIMAL = /^\d+(\.\d{1,18})?$/
 
@@ -22,7 +19,6 @@ export function boundsToSteps(bounds: PriceBounds): PriceRange {
   return [min, Math.max(min, Number(ceilSteps(bounds.max)))]
 }
 
-/** Posição do slider -> string decimal com duas casas ("1.50"). */
 export function stepsToPrice(steps: number): string {
   const value = BigInt(steps)
   return `${value / 100n}.${(value % 100n).toString().padStart(2, '0')}`
@@ -44,7 +40,6 @@ export function rangeToParams(
   }
 }
 
-/** Parâmetros da URL -> faixa do slider, contida nos limites. */
 export function paramsToRange(
   bounds: PriceBounds,
   priceMin: string | undefined,

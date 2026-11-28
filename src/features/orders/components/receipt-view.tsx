@@ -25,7 +25,6 @@ interface ReceiptViewProps {
   orderId: string
 }
 
-/** Carrega o pedido e escolhe o bloco: skeleton, 404, erro com nova tentativa ou o pedido. */
 export function ReceiptView({ uid, orderId }: ReceiptViewProps) {
   const { data, error, isPending, refetch } = useOrder(uid, orderId)
 
@@ -45,7 +44,7 @@ export function ReceiptView({ uid, orderId }: ReceiptViewProps) {
   )
 }
 
-/** RN-11: o recibo só existe com `confirmed`; os demais estados mostram o estado real em texto. */
+/** O recibo só existe com `confirmed`; os demais estados mostram o estado real em texto. */
 export function OrderBlock({ order }: { order: Order }) {
   if (order.status === 'confirmed') return <Receipt order={order} />
   const copy = ORDER_STATE_COPY[order.status]

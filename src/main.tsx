@@ -16,7 +16,7 @@ async function bootstrap(): Promise<void> {
     const { startMocks } = await import('@/mocks/browser')
     await startMocks()
   }
-  // Só depois do start: o engine.io-client captura `WebSocket` ao carregar (SDD-13).
+  // Só depois do start: o engine.io-client captura `WebSocket` ao carregar.
   const realtime = await import('@/realtime/socket')
   realtime.connectPersistedRealtime()
   if (env.enableMocks) realtime.exposeRealtimeForTests()

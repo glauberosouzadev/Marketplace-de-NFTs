@@ -30,7 +30,7 @@ export function CartItemRow({ item }: { item: CartItem }) {
   const { data: nft } = useNft(item.nftId)
   const editionLabel = nft?.editions.find((e) => e.id === item.editionId)?.label
 
-  // Sem o rótulo carregado, o editionId evita rótulos idênticos entre edições (RN-03).
+  // Sem o rótulo carregado, o editionId evita rótulos idênticos entre edições.
   const label = `${item.name} (edição ${editionLabel ?? item.editionId})`
   const line = `${item.nftId}:${item.editionId}`
   const busy = update.isPending || remove.isPending

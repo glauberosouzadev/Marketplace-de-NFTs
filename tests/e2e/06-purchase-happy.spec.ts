@@ -46,7 +46,6 @@ test.describe('@main E2E-06 compra completa até o recibo', () => {
     await page.getByRole('button', { name: 'Conectar e finalizar' }).click()
     await expect(page).toHaveURL(/\/pagamento/)
 
-    // Validação do formulário antes de conectar: obrigatório vazio bloqueia o envio.
     const name = page.getByRole('textbox', { name: 'Nome de exibição', exact: true })
     await expect(name).toHaveValue('Ana Colecionadora')
     await name.fill('')
@@ -71,7 +70,7 @@ test.describe('@main E2E-06 compra completa até o recibo', () => {
     expect(pendingOrder?.status).toBe('pending')
     const id = pendingOrder?.id ?? ''
 
-    // Item extra adicionado antes da liquidação (FR-37).
+    // Item extra adicionado antes da liquidação.
     await addFromDetail(page, EXTRA.path)
     await gotoApp(page, `/pedido/${id}`)
     await expect(page.getByText('Pedido aguardando confirmação')).toBeVisible()

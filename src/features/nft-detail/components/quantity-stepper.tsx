@@ -4,6 +4,7 @@ import {
   canDecrement,
   canIncrement,
   limitMessage,
+  normalizeQuantityDraft,
   parseQuantity,
   quantityErrorMessage,
   type QuantityResult,
@@ -25,7 +26,7 @@ function stepperMessage(parsed: QuantityResult, atLimit: boolean, max: number, d
   return atLimit ? limitMessage(max) : null
 }
 
-/** "Qtd." com −/+ e campo editável; entrada inválida fica visível com mensagem, nunca é corrigida em silêncio. */
+/** "Qtd." com −/+ e campo editável; entrada inválida fica visível com mensagem enquanto se digita; ao sair do campo vira um inteiro válido. */
 export function QuantityStepper({ draft, max, disabled = false, onChange }: QuantityStepperProps) {
   const inputId = useId()
   const messageId = useId()
@@ -62,6 +63,10 @@ export function QuantityStepper({ draft, max, disabled = false, onChange }: Quan
           aria-invalid={!parsed.ok && !disabled}
           aria-describedby={message ? messageId : undefined}
           onChange={(event) => onChange(event.target.value)}
+          onBlur={() => {
+            const normalized = normalizeQuantityDraft(draft, max)
+            if (normalized !== draft) onChange(normalized)
+          }}
           className="focus-visible:ring-ring aria-[invalid=true]:text-destructive w-8 rounded-sm bg-transparent text-center text-base font-bold outline-none focus-visible:ring-2"
         />
         <button

@@ -8,7 +8,6 @@ interface EditionPickerProps {
   onSelect: (id: string) => void
 }
 
-/** Chips de edição como rádios nativos (setas do teclado); esgotada fica desabilitada com texto. */
 export function EditionPicker({ editions, selectedId, onSelect }: EditionPickerProps) {
   return (
     <fieldset className="flex flex-col gap-2">

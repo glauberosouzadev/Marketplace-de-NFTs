@@ -3,7 +3,6 @@ export type ConnectionPhase =
 
 export interface ConnectionState {
   phase: ConnectionPhase
-  /** Mensagem da falha de rede/servidor (`failed`). */
   error?: string
 }
 
@@ -54,7 +53,6 @@ const BLOCK_MESSAGE: Record<Exclude<ConnectionPhase, 'connected' | 'failed'>, st
   disconnected: 'A carteira foi desconectada. Conecte-a novamente para confirmar a compra.',
 }
 
-/** FR-29: só `connected` libera o envio; recusa, desconexão e falha bloqueiam com texto. */
 export function blockMessage(state: ConnectionState): string | null {
   if (state.phase === 'connected') return null
   return state.phase === 'failed' ? (state.error ?? PHASE_LABEL.failed) : BLOCK_MESSAGE[state.phase]

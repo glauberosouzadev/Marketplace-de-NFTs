@@ -13,7 +13,7 @@ import { AuthFormLogin } from './auth-form-login'
 import { AuthFormRegister } from './auth-form-register'
 import { SocialButtons, UnavailableNoticeProvider } from './social-buttons'
 
-export type AuthMode = 'login' | 'register'
+type AuthMode = 'login' | 'register'
 type AuthPath = '/login' | '/cadastro'
 
 const COPY = {
@@ -33,7 +33,6 @@ const COPY = {
   },
 } as const
 
-/** O `redirect` padrão (`/`) não aparece na URL. */
 const toSearch = ({ redirect, reason }: AuthSearch) => ({
   ...(redirect !== '/' ? { redirect } : {}),
   ...(reason ? { reason } : {}),
@@ -54,7 +53,6 @@ function useDismissNoticeWhile(id: string, active: boolean): void {
 
 interface AuthShellProps {
   mode: AuthMode
-  /** Início renderizado atrás do modal (só em ≥ 1024 px). */
   background: ReactNode
 }
 

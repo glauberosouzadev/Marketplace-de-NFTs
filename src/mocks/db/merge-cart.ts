@@ -26,7 +26,7 @@ function mergeLine(db: DbState, cart: Cart, line: CartItem): LineResult {
   )
   const requested = (index >= 0 ? cart.items[index]!.quantity : 0) + line.quantity
 
-  // Q-19: a linha some do carrinho do usuário, inclusive a que ele já tinha.
+  // A linha some do carrinho do usuário, inclusive a que ele já tinha.
   if (!nft || !edition || edition.available <= 0) {
     if (index >= 0) cart.items.splice(index, 1)
     const reason = !nft || !edition ? 'REMOVED' : 'SOLD_OUT'
@@ -54,10 +54,6 @@ function mergeLine(db: DbState, cart: Cart, line: CartItem): LineResult {
   }
 }
 
-/**
- * Funde o carrinho do visitante no do usuário sobre o rascunho `db` (Q-19) e remove o do
- * visitante. Linhas esgotadas ou inexistentes não entram; cada ajuste é reportado.
- */
 export function mergeGuestCart(db: DbState, guestCartId: string, userId: string): CartAdjustment[] {
   const guestOwner: Cart['owner'] = `guest:${guestCartId}`
   const guest = db.carts.find((c) => c.owner === guestOwner)

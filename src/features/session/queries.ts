@@ -4,7 +4,6 @@ import type { User } from '@/contracts'
 import { getSession as fetchSession } from '@/http/endpoints/auth'
 import { getSession as readStoredSession } from '@/lib/storage'
 
-/** Sem token local não consulta a API; com token, revalida no boot (FR-42, SDD-06). */
 export const sessionQuery = () =>
   queryOptions({
     queryKey: queryKeys.session(),

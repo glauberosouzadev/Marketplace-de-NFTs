@@ -48,6 +48,8 @@ describe('checkCoupon', () => {
     expect(checkCoupon(coupons, 'EXPIRADO20', NOW).status).toBe('expired')
     expect(checkCoupon(coupons, 'PAUSADO15', NOW).status).toBe('invalid')
     expect(checkCoupon(coupons, 'NADA', NOW).status).toBe('invalid')
+    expect(checkCoupon(coupons, ' kurio10 ', NOW).status).toBe('applied')
+    expect(checkCoupon(coupons, 'expirado20', NOW).status).toBe('expired')
   })
 })
 

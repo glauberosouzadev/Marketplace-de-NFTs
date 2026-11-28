@@ -10,7 +10,7 @@ import type {
 } from '@/contracts'
 
 /** Serializa repetindo a chave (`collection=a&collection=b`), sem depender do Axios. */
-export function toSearchParams(params: ListNftsQuery | FacetsQuery): URLSearchParams {
+function toSearchParams(params: ListNftsQuery | FacetsQuery): URLSearchParams {
   const out = new URLSearchParams()
   for (const [key, value] of Object.entries(params)) {
     if (value === undefined || value === null || value === '') continue

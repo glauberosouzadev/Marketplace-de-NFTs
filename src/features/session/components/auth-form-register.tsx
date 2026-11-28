@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { registerSchema, type RegisterValues } from '@/contracts/forms'
 import { Button } from '@/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/ui/form'
 import { Input } from '@/ui/input'
-import { applyApiError } from '../form-errors'
+import { applyApiError, useClearFormErrorOnEdit } from '../form-errors'
 import { useRegister } from '../mutations'
 import { PasswordInput } from './password-input'
 
@@ -24,16 +24,23 @@ export function AuthFormRegister({ submitLabel, onSuccess }: AuthFormRegisterPro
   const { mutate, isPending } = useRegister()
   const [formError, setFormError] = useState<string | null>(null)
 
+  const clearFormError = useCallback(() => setFormError(null), [])
+  useClearFormErrorOnEdit(form, clearFormError)
+
   const submit = form.handleSubmit(({ username, email, password }) => {
     setFormError(null)
     mutate(
       { username, email, password },
       {
         onSuccess,
-        onError: (error) => setFormError(applyApiError(form, error, SERVER_FIELDS)),
+        onError: (error) => {
+          const message = applyApiError(form, error, SERVER_FIELDS)
+          setFormError(message)
+          if (message) form.setFocus('username')
+        },
       },
     )
-  })
+  }, clearFormError)
 
   return (
     <Form {...form}>

@@ -11,7 +11,6 @@ import {
   DropdownMenuTrigger,
 } from '@/ui/dropdown-menu'
 
-/** Menu do usuário logado (Q-13): Perfil e Carteiras navegam (guard cuida do visitante); Sair faz o logout completo. */
 export function UserMenu({ user }: { user: User }) {
   const logout = useLogout()
   const navigate = useNavigate()

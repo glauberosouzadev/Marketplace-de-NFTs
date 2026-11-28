@@ -2,7 +2,6 @@ import { Star } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { Nft } from '@/contracts'
 
-/** Título, avaliação (somente leitura, Q-25), descrição, seletor de edição (`children`), ID, coleção e atributos. */
 export function NftInfo({ nft, children }: { nft: Nft; children?: ReactNode }) {
   const attributes = nft.attributes.map((a) => a.value).join(', ')
   return (

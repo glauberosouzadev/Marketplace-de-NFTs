@@ -39,7 +39,9 @@ describe('resumo', () => {
     expect(extracted.lcp).toBe(1234)
   })
   it('formata markdown com versoes e marca metas nao atendidas', () => {
-    const rows = [{ page: 'inicio', profile: 'mobile', summary: summarizeRuns([run(70, 1)], targets) }]
+    const rows = [
+      { page: 'inicio', profile: 'mobile', summary: summarizeRuns([run(70, 1)], targets) },
+    ]
     const md = formatMarkdown({
       date: '2026-11-28',
       versions: { Lighthouse: '13' },

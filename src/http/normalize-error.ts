@@ -23,7 +23,6 @@ function isEnvelope(data: unknown): data is ErrorEnvelope {
 
 const API_ERROR_KINDS: readonly string[] = ['http', 'network', 'timeout', 'canceled']
 
-/** Type guard do `ApiError` normalizado. */
 export function isApiError(value: unknown): value is ApiError {
   if (typeof value !== 'object' || value === null) return false
   const candidate = value as Record<string, unknown>
@@ -44,7 +43,6 @@ function transient(kind: ApiError['kind'], status?: number): ApiError {
   return status === undefined ? base : { ...base, status }
 }
 
-/** Converte qualquer falha do Axios em `ApiError` (TSD-03). */
 export function normalizeError(error: unknown, context: NormalizeContext): ApiError {
   if (context.timedOut) return transient('timeout')
   if (axios.isCancel(error)) {

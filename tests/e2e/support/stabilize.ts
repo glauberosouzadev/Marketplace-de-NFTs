@@ -2,7 +2,6 @@ import type { Page } from '@playwright/test'
 
 const FIXED_TIME = new Date('2026-06-15T12:00:00.000Z')
 
-/** Fixa `Date` antes de qualquer script da página. */
 export async function fixClock(page: Page): Promise<void> {
   await page.clock.setFixedTime(FIXED_TIME)
 }
@@ -17,9 +16,13 @@ export async function settleVisuals(page: Page): Promise<void> {
     })
     await Promise.all(
       images.map((img) =>
-        img.complete && img.naturalWidth > 0 ? Promise.resolve() : img.decode().catch(() => undefined),
+        img.complete && img.naturalWidth > 0
+          ? Promise.resolve()
+          : img.decode().catch(() => undefined),
       ),
     )
   })
-  await page.waitForFunction(() => Array.from(document.images).every((i) => i.complete && i.naturalWidth > 0))
+  await page.waitForFunction(() =>
+    Array.from(document.images).every((i) => i.complete && i.naturalWidth > 0),
+  )
 }

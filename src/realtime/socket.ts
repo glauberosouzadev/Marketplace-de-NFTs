@@ -47,7 +47,7 @@ export function connectPersistedRealtime(): void {
 }
 
 /**
- * Troca de escopo (SDD-07): remove os handlers do socket anterior antes de desconectar,
+ * Troca de escopo: remove os handlers do socket anterior antes de desconectar,
  * para nenhum evento da sessão encerrada chegar, e recria com a sessão persistida atual.
  */
 export function restartRealtime(): void {
@@ -75,7 +75,6 @@ declare global {
   }
 }
 
-// Sem UI de tempo real ainda, o E2E do spike observa o socket por aqui (só com mocks).
 export function exposeRealtimeForTests(): void {
   window.__kurioRealtime = { status: connectionStatus.get, onEvent: onRealtimeEvent }
 }

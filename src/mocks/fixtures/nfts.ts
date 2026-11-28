@@ -73,7 +73,6 @@ const BASE_PRICES = [
   '6.50',
   '8.90',
 ]
-/** Garante no `priceFrom` o mínimo 0,02 e o máximo 12,30 do filtro de preço (PNG). */
 const BASE_PRICE_OVERRIDES: Readonly<Record<number, string>> = { 14: '0.02', 20: '12.3' }
 const EDITION_LABELS = ['1/10', '1/50', 'ABERTA']
 const EDITION_STEPS = ['0', '0.2', '0.5']
@@ -122,7 +121,7 @@ function buildNft(index: number): Nft {
   const generatedCollection = (index * 2 + 1) % COLLECTIONS.length
   const collection = COLLECTIONS[figma?.collection ?? generatedCollection]
   if (!collection) throw new Error(`Coleção inexistente para o NFT ${id}`)
-  // "Utilidade" nunca existe em Solana: combinação vazia derivável (FR-62).
+  // "Utilidade" nunca existe em Solana: combinação vazia derivável.
   const network: Network =
     figma?.network ??
     (collection.id === 'utilidade' && generatedNetwork === 'solana' ? 'ethereum' : generatedNetwork)

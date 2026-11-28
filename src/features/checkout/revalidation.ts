@@ -5,7 +5,6 @@ import { hasBlockingIssue, isBlockingIssue, issueText } from '@/features/quote/p
 import { NETWORK_OPTIONS } from '@/features/wallets/validation'
 import { canEditFields, type CheckoutStatus } from './checkout-machine'
 
-/** Um valor da revisão que mudou na cotação atual (FR-31: `previous → current`). */
 export interface QuoteChange {
   id: string
   label: string
@@ -75,10 +74,7 @@ const AMOUNTS = [
   ['total', 'Total'],
 ] as const
 
-/**
- * Diferenças entre a cotação revisada e a atual, na ordem do resumo. Cobre tudo o que entra no
- * fingerprint (linhas, disponibilidade, cupom, rede e taxa) e os valores derivados da `Quote`.
- */
+/** Diferenças entre a cotação revisada e a atual, na ordem do resumo; cobre tudo o que entra no fingerprint. */
 export function quoteChanges(
   reviewed: Quote,
   current: Quote,
@@ -136,7 +132,7 @@ export const isUserDriven = (reviewed: Quote, current: Quote): boolean =>
   reviewed.network !== current.network ||
   (reviewed.coupon?.code ?? null) !== (current.coupon?.code ?? null)
 
-/** J-04: cotação atual diferente da revisada (ou revalidação divergente) exige nova revisão. */
+/** Cotação atual diferente da revisada (ou revalidação divergente) exige nova revisão. */
 export const isOutdated = (
   status: CheckoutStatus,
   reviewed: Quote | null,
@@ -147,7 +143,6 @@ export const isOutdated = (
 
 export type ConfirmBlock = 'locked' | 'outdated' | 'unavailable' | 'issues'
 
-/** Motivo de "Confirmar compra" estar bloqueado; `null` libera a revisão/revalidação. */
 export function confirmBlock(
   status: CheckoutStatus,
   outdated: boolean,
@@ -159,7 +154,6 @@ export function confirmBlock(
   return hasBlockingIssue(current) ? 'issues' : null
 }
 
-/** Texto do motivo do bloqueio, descrição acessível de "Confirmar compra" (SDD-12). */
 export function blockReason(
   block: ConfirmBlock | null,
   current: Quote | undefined,

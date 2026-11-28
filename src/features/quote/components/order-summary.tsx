@@ -4,7 +4,6 @@ import { discountText, issueText } from '../presentation'
 interface OrderSummaryProps {
   quote: Quote
   items: readonly CartItem[]
-  /** Permite ao CTA apontar para os avisos que o bloqueiam (`aria-describedby`). */
   issuesId?: string
 }
 
@@ -15,7 +14,6 @@ function issueName(issue: QuoteIssue, items: readonly CartItem[]): string | unde
   return items.find((i) => i.nftId === issue.nftId && i.editionId === issue.editionId)?.name
 }
 
-/** Valores exibidos exatamente como vêm da cotação (RN-04): nenhuma conta no cliente. */
 export function OrderSummary({ quote, items, issuesId }: OrderSummaryProps) {
   return (
     <div className="flex flex-col gap-3">

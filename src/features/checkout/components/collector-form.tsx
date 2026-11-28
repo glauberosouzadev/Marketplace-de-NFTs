@@ -27,13 +27,11 @@ export const COLLECTOR_FORM_ID = 'collector-form'
 interface CollectorFormProps {
   wallet: Wallet | null
   collector: Collector
-  /** Erro 422 do envio: `fieldErrors` vão para os campos (FR-27). */
   apiError: ApiError | null
   onChange: (collector: Collector) => void
   onValid: (collector: Collector) => void
 }
 
-/** Perfil do colecionador. Valida os campos com `*` do layout; edições valem só para o pedido. */
 export function CollectorForm({
   wallet,
   collector,

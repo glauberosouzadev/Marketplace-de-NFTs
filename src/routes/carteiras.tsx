@@ -13,7 +13,6 @@ function CarteirasRoute() {
 
 export const Route = createFileRoute('/carteiras')({
   validateSearch: walletsSearchSchema,
-  // O `redirect` padrão (`/`) não aparece na URL.
   search: { middlewares: [stripSearchParams({ redirect: '/' })] },
   beforeLoad: ({ context, location }) => requireSession(context, location),
   component: CarteirasRoute,

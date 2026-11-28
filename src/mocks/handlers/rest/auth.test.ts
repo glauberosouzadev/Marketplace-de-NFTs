@@ -83,7 +83,7 @@ describe('POST /auth/register (S-05)', () => {
     expect(getDb().users.filter((u) => u.email === NEW_USER.email)).toHaveLength(1)
   })
 
-  it('422 com fieldErrors para usuário vazio, e-mail inválido e senha fora da Q-27', async () => {
+  it('422 com fieldErrors para usuário vazio, e-mail inválido e senha fora da política', async () => {
     for (const password of ['curta1', 'semnumeros', '12345678']) {
       const res = await call('POST', '/auth/register', { ...NEW_USER, password })
       expect(res.status).toBe(422)
@@ -112,7 +112,7 @@ describe('POST /auth/login', () => {
     expect(body.user).not.toHaveProperty('passwordHash')
   })
 
-  it('RN-15: resposta do login e da sessão não contém senha, hash nem salt', async () => {
+  it('resposta do login e da sessão não contém senha, hash nem salt', async () => {
     const res = await call('POST', '/auth/login', ANA)
     const text = JSON.stringify(await res.json())
     expect(text).not.toContain(ANA.password)

@@ -6,7 +6,7 @@ import { blockReason, confirmBlock, isOutdated, isUserDriven, quoteChanges } fro
 import type { CheckoutController } from './use-checkout'
 
 /**
- * Revisão do pedido (FR-30, FR-31, J-04). A cotação exibida é a revisada; `nft.updated` invalida
+ * Revisão do pedido. A cotação exibida é a revisada; `nft.updated` invalida
  * a cotação no reconciliador e a nova, se diferente, bloqueia "Confirmar" até o usuário aceitar.
  */
 export function useOrderReview(
@@ -18,7 +18,6 @@ export function useOrderReview(
   const quote = useQuote(['user', uid], cart, draft.network ?? undefined)
   const current = quote.data
   const [reviewed, setReviewed] = useState<Quote | null>(null)
-  // Ajuste de estado durante o render (padrão do React para derivar de props).
   if (current && (!reviewed || isUserDriven(reviewed, current))) setReviewed(current)
 
   const outdated = isOutdated(draft.status, reviewed, current)
@@ -35,7 +34,6 @@ export function useOrderReview(
       setReviewed(current)
       controller.review(current)
     },
-    /** A cotação exibida vira a revisada e é revalidada antes de qualquer pedido (FR-31). */
     confirm(): void {
       if (block || !reviewed) return
       controller.review(reviewed)

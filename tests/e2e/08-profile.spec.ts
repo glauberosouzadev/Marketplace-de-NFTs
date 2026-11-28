@@ -202,9 +202,7 @@ test.describe('@main @responsive E2E-08 perfil, avatar e senha', () => {
       await expectFieldError(password(page, 'Confirmar nova senha'), 'As senhas não conferem')
     })
 
-    test('sucesso permite login pela senha nova e a senha não fica em claro (RN-15)', async ({
-      page,
-    }) => {
+    test('sucesso permite login pela senha nova e a senha não fica em claro', async ({ page }) => {
       await login(page)
       await openProfile(page)
 

@@ -17,13 +17,22 @@ function argValue(name) {
 const baseUrlArg = argValue('url') ?? process.env.BASE_URL
 const only = (name) => argValue(name)?.split(',')
 const pages = config.pages.filter((p) => !only('pages') || only('pages').includes(p.name))
-const profiles = config.profiles.filter((p) => !only('profiles') || only('profiles').includes(p.name))
+const profiles = config.profiles.filter(
+  (p) => !only('profiles') || only('profiles').includes(p.name),
+)
 const runs = Number(argValue('runs') ?? config.runs)
 
 function validateArgs() {
-  if (!Number.isInteger(runs) || runs <= 0) throw new Error(`--runs invalido: "${argValue('runs') ?? config.runs}" (esperado inteiro > 0)`)
-  if (pages.length === 0) throw new Error(`--pages nao casou com nada (disponiveis: ${config.pages.map((p) => p.name).join(', ')})`)
-  if (profiles.length === 0) throw new Error(`--profiles nao casou com nada (disponiveis: ${config.profiles.map((p) => p.name).join(', ')})`)
+  if (!Number.isInteger(runs) || runs <= 0)
+    throw new Error(`--runs invalido: "${argValue('runs') ?? config.runs}" (esperado inteiro > 0)`)
+  if (pages.length === 0)
+    throw new Error(
+      `--pages nao casou com nada (disponiveis: ${config.pages.map((p) => p.name).join(', ')})`,
+    )
+  if (profiles.length === 0)
+    throw new Error(
+      `--profiles nao casou com nada (disponiveis: ${config.profiles.map((p) => p.name).join(', ')})`,
+    )
 }
 
 const date = new Date().toISOString().slice(0, 10)
@@ -103,7 +112,11 @@ async function main() {
           chromiumVersion = report.environment?.hostUserAgent ?? chromiumVersion
           collected.push(extractRun(report))
         }
-        rows.push({ page: page.name, profile: profile.name, summary: summarizeRuns(collected, config.targets) })
+        rows.push({
+          page: page.name,
+          profile: profile.name,
+          summary: summarizeRuns(collected, config.targets),
+        })
       }
     }
     const cpu = cpus()
@@ -120,7 +133,14 @@ async function main() {
       URL: baseUrl,
       npm: toolVersion('npm'),
     }
-    const summary = { date, targets: config.targets, versions, environment, runsPerCombination: runs, rows }
+    const summary = {
+      date,
+      targets: config.targets,
+      versions,
+      environment,
+      runsPerCombination: runs,
+      rows,
+    }
     writeFileSync(join(root, 'lighthouse/summary.json'), `${JSON.stringify(summary, null, 2)}\n`)
     writeFileSync(
       join(root, 'lighthouse/summary.md'),

@@ -11,7 +11,7 @@ function timeoutMs(): number {
 }
 
 const needsGuestCart = (url = ''): boolean => /^\/(cart|quotes)(\/|\?|$)/.test(url)
-// Além de login/cadastro (TSD-10), o logout: a própria saída já limpa tudo e não deve virar expiração.
+// Além de login/cadastro, o logout: a própria saída já limpa tudo e não deve virar expiração.
 const isAuthEntry = (url = ''): boolean => /^\/auth\/(login|register|logout)(\/|\?|$)/.test(url)
 
 let sessionExpiredHandler: (() => void) | null = null
@@ -46,11 +46,7 @@ http.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   return config
 })
 
-/**
- * Único ponto de chamadas REST. Timeout via AbortController + setTimeout
- * (TSD-07); o `signal` do chamador é repassado. Rejeita com `ApiError`.
- * `Idempotency-Key` entra por `config.headers` (o cliente não o gera).
- */
+/** Único ponto de chamadas REST; timeout por AbortController, `signal` repassado, rejeita com `ApiError`. */
 export async function request<T>(config: AxiosRequestConfig): Promise<T> {
   const controller = new AbortController()
   let timedOut = false

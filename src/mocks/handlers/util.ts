@@ -29,7 +29,6 @@ export function resolveSession(request: Request): ResolvedSession | null {
   return token ? resolveSessionToken(token) : null
 }
 
-/** Mesma regra do REST, para o token vindo do `auth` do handshake WS (TSD-04). */
 export function resolveSessionToken(token: string): ResolvedSession | null {
   const db = getDb()
   const session = db.sessions.find((s) => s.token === token)
@@ -38,7 +37,6 @@ export function resolveSessionToken(token: string): ResolvedSession | null {
   return user ? { session, user } : null
 }
 
-/** 401 para token ausente/desconhecido (`UNAUTHENTICATED`) ou vencido (`SESSION_EXPIRED`). */
 export function sessionError(request: Request): Response {
   const token = /^Bearer (.+)$/.exec(request.headers.get('Authorization') ?? '')?.[1]
   return getDb().sessions.some((s) => s.token === token)

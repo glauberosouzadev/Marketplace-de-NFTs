@@ -1,10 +1,7 @@
 import { useNavigate, useRouterState, useSearch } from '@tanstack/react-router'
 import { catalogSearchSchema, patchSearch, type CatalogSearch } from '@/contracts'
 
-/**
- * Estado de busca do catálogo, sempre lido da URL. Funciona em qualquer rota
- * (o cabeçalho existe fora do Início); toda alteração passa por patchSearch (RN-16).
- */
+/** Estado de busca sempre lido da URL, em qualquer rota; toda alteração passa por patchSearch. */
 export function useCatalogSearch() {
   const raw = useSearch({ strict: false })
   const navigate = useNavigate()

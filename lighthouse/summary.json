@@ -38,9 +38,9 @@
           "best-practices": true,
           "seo": true
         },
-        "lcp": 4370.751,
+        "lcp": 4380.331399999999,
         "cls": 0.0161847606805412,
-        "tbt": 42
+        "tbt": 44
       }
     },
     {
@@ -60,7 +60,7 @@
           "best-practices": true,
           "seo": true
         },
-        "lcp": 1002.3728000000001,
+        "lcp": 998.1361999999998,
         "cls": 0,
         "tbt": 0
       }
@@ -82,9 +82,9 @@
           "best-practices": true,
           "seo": true
         },
-        "lcp": 3979.601200000001,
+        "lcp": 3980.8102,
         "cls": 0,
-        "tbt": 2
+        "tbt": 3
       }
     },
     {
@@ -104,7 +104,7 @@
           "best-practices": true,
           "seo": true
         },
-        "lcp": 903.0488,
+        "lcp": 904.1568000000003,
         "cls": 0,
         "tbt": 0
       }

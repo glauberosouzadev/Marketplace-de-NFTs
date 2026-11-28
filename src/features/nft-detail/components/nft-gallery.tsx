@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn'
 const DETAIL_WIDTH = 450
 const DETAIL_HEIGHT = 563
 
-/** Imagem principal (a de detalhe, `images[1]`, quando existe) e miniaturas navegáveis por teclado. `action` fica no canto superior direito da imagem. */
+/** Usa `images[1]` (detalhe) quando existe; `action` fica no canto superior direito. */
 export function NftGallery({
   images,
   action,

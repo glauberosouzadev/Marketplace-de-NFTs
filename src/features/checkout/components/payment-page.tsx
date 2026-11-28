@@ -98,7 +98,6 @@ function PaymentContent({ uid, wallets, cart, checkout }: PaymentContentProps) {
   const alertId = useId()
   const selected = wallets.find((wallet) => wallet.id === draft.walletId) ?? wallets[0] ?? null
   const connected = state.phase === 'connected'
-  // Fora da revisão o estado do pedido é explicado pelo painel de status.
   const alert = canEditFields(draft.status) ? alertText(error) : null
   const total = review.quote.data?.total
   const barRef = useRef<HTMLDivElement>(null)
@@ -115,7 +114,6 @@ function PaymentContent({ uid, wallets, cart, checkout }: PaymentContentProps) {
     }
   }, [selected, draft.walletId, choose])
 
-  // Formulário válido e carteira conectada: revisa e revalida a cotação exibida.
   const confirmPurchase = (collector: Collector): void => {
     setAttempted(true)
     controller.updateFields({ collector })
@@ -227,7 +225,7 @@ export function PaymentPage({ uid }: { uid: string }) {
   const router = useRouter()
   const { status, orderId } = checkout.draft
 
-  // RN-11: o recibo só abre com `confirmed` vindo do pedido na API (GET, POST ou evento).
+  // O recibo só abre com `confirmed` vindo do pedido na API (GET, POST ou evento).
   useEffect(() => {
     if (status === 'confirmed' && orderId)
       void router.navigate({ ...orderHref(orderId), replace: true })
@@ -235,7 +233,7 @@ export function PaymentPage({ uid }: { uid: string }) {
   const cart = useCart(['user', uid])
 
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-6 xl:px-0 pt-6 pb-10 lg:py-8">
+    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-6 pt-6 pb-10 lg:py-8 xl:px-0">
       <div className="flex items-center gap-4">
         <BackButton />
         <h1 className="text-xl font-bold">

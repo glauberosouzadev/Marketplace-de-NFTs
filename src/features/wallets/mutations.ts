@@ -12,7 +12,6 @@ export interface UpsertWalletVars {
   body: UpsertWalletRequest
 }
 
-/** Sem retry; sucesso invalida as carteiras do usuário (SDD-06). */
 function walletsMutation<TVars, TData>(
   client: QueryClient,
   uid: string,

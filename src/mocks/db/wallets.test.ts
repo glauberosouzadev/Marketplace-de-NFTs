@@ -38,7 +38,7 @@ describe('validateUpsert: ensName', () => {
   })
 })
 
-describe('isValidAddress (Q-29)', () => {
+describe('isValidAddress', () => {
   it.each(['ethereum', 'polygon'] as const)('%s exige 0x + 40 hex', (network) => {
     expect(isValidAddress(network, VALID.address)).toBe(true)
     expect(isValidAddress(network, '0x123')).toBe(false)

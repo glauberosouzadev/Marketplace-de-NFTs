@@ -45,7 +45,7 @@ describe('catalogSearchSchema', () => {
   })
 })
 
-describe('patchSearch (RN-16)', () => {
+describe('patchSearch', () => {
   const at3 = { ...base, page: 3 }
   it.each([
     { q: 'x' },

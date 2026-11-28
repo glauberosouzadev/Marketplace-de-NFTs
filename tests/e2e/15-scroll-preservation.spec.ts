@@ -18,7 +18,9 @@ async function loadCatalog(page: Page, path = '/'): Promise<void> {
 
 /** Rola até deixar `target` visível e devolve o scrollY resultante (sempre > 0; alvos no topo da página rolam só o mínimo). */
 async function scrollNear(page: Page, target: Locator): Promise<number> {
-  await target.evaluate((el) => window.scrollTo(0, Math.max(el.getBoundingClientRect().top + window.scrollY - 40, 40)))
+  await target.evaluate((el) =>
+    window.scrollTo(0, Math.max(el.getBoundingClientRect().top + window.scrollY - 40, 40)),
+  )
   await expect(target).toBeInViewport()
   const y = await scrollY(page)
   expect(y).toBeGreaterThan(0)
@@ -169,15 +171,24 @@ test.describe('@main scroll preservado ao fechar modais de rota (desktop)', () =
   const openers = {
     'Entrar do cabeçalho': async (page: Page) => {
       // Ativado por DOM porque o cabeçalho não é fixo: o usuário real precisa estar no topo para clicá-lo.
-      await page.getByRole('banner').getByRole('link', { name: 'Entrar' }).evaluate((a) => (a as HTMLElement).click())
+      await page
+        .getByRole('banner')
+        .getByRole('link', { name: 'Entrar' })
+        .evaluate((a) => (a as HTMLElement).click())
     },
     'favoritar sem sessão': async (page: Page) => {
-      await page.getByRole('button', { name: /^Favoritar .+/ }).first().click()
+      await page
+        .getByRole('button', { name: /^Favoritar .+/ })
+        .first()
+        .click()
     },
   }
   const closers = {
     Esc: (page: Page) => page.keyboard.press('Escape'),
-    '×': (page: Page) => loginDialog(page).getByRole('button', { name: /Close|Fechar/i }).click(),
+    '×': (page: Page) =>
+      loginDialog(page)
+        .getByRole('button', { name: /Close|Fechar/i })
+        .click(),
   }
 
   for (const [openName, open] of Object.entries(openers)) {
@@ -215,13 +226,18 @@ test.describe('@main scroll preservado ao fechar modais de rota (desktop)', () =
     await scrollHome(page)
     await page.evaluate(() => window.scrollTo(0, 600))
     await expect.poll(() => scrollY(page)).toBeGreaterThan(300)
-    await page.getByRole('button', { name: /^Favoritar .+/ }).first().click()
+    await page
+      .getByRole('button', { name: /^Favoritar .+/ })
+      .first()
+      .click()
     await expect(page).toHaveURL(/\/login/)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect.poll(() => scrollY(page)).toBe(0)
   })
 
-  test('desktop com scroll alto: favoritar sem sessão e fechar restaura o scroll', async ({ page }) => {
+  test('desktop com scroll alto: favoritar sem sessão e fechar restaura o scroll', async ({
+    page,
+  }) => {
     test.skip(!isDesktop(page), 'modal de rota só no desktop')
     await loadCatalog(page)
     await page.evaluate(() => window.scrollTo(0, 1500))
@@ -242,7 +258,9 @@ test.describe('@main scroll preservado ao fechar modais de rota (desktop)', () =
     await expectRestored(page, 1500)
   })
 
-  test('breadcrumb Mercado em /pagamento leva a /#catalogo com a seção no topo', async ({ page }) => {
+  test('breadcrumb Mercado em /pagamento leva a /#catalogo com a seção no topo', async ({
+    page,
+  }) => {
     test.skip(!isDesktop(page), 'o breadcrumb é desktop')
     await readyToConfirm(page)
     await page

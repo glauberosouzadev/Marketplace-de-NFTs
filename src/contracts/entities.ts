@@ -1,5 +1,3 @@
-/** Entidades do domínio (SDD-05). Valores ETH são `string` decimal. */
-
 export type EthString = string
 export type IsoDate = string
 
@@ -62,7 +60,6 @@ export interface Nft {
   version: number
 }
 
-/** Versão de listagem: sem `editions`. */
 export type NftSummary = Omit<Nft, 'editions'>
 
 export interface CartItem {
@@ -122,7 +119,6 @@ export interface Quote {
   issues: QuoteIssue[]
 }
 
-/** Dados do colecionador (Q-10). */
 export interface Collector {
   displayName: string
   profileName: string
@@ -182,7 +178,7 @@ export interface Wallet {
   secondaryRef?: string
 }
 
-export type WalletConnectionStatus = 'connected' | 'rejected' | 'disconnected'
+type WalletConnectionStatus = 'connected' | 'rejected' | 'disconnected'
 
 export interface WalletConnection {
   id: string

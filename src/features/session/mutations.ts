@@ -17,7 +17,6 @@ import { mergeNoticeText } from './merge-notice'
 export type LoginInput = Omit<LoginRequest, 'guestCartId'>
 export type RegisterInput = Omit<RegisterRequest, 'guestCartId'>
 
-/** Limpeza completa do estado privado (0029), injetada para não duplicar a lógica. */
 export type PrivateStateCleaner = (uid: string | null) => void | Promise<void>
 
 function announceMerge(client: QueryClient, adjustments: readonly CartAdjustment[]): void {
@@ -57,7 +56,7 @@ export const loginMutation = (client: QueryClient) => authMutation<LoginInput>(c
 export const registerMutation = (client: QueryClient) =>
   authMutation<RegisterInput>(client, register)
 
-/** Idempotente: falha da API não impede a limpeza local (FR-43). */
+/** Idempotente: falha da API não impede a limpeza local. */
 export const logoutMutation = (client: QueryClient, clearPrivateState: PrivateStateCleaner) => ({
   mutationFn: async (): Promise<void> => {
     const uid = getSession()?.uid ?? null

@@ -4,7 +4,6 @@ import type { ListNftsQuery } from './api'
 const NETWORKS = ['ethereum', 'polygon', 'solana'] as const
 const DECIMAL = /^\d+(\.\d{1,18})?$/
 
-/** Aceita valor único ou lista; qualquer outra coisa vira lista vazia. */
 const list = <T extends z.ZodType>(item: T) =>
   z.preprocess((v) => (v === undefined ? [] : Array.isArray(v) ? v : [v]), z.array(item)).catch([])
 
@@ -25,7 +24,6 @@ export type CatalogSearch = z.infer<typeof catalogSearchSchema>
 
 export const CATALOG_PAGE_SIZE = 12
 
-/** Converte o estado da URL em parâmetros de consulta (omite campos vazios). */
 export function toListQuery(search: CatalogSearch): ListNftsQuery {
   return {
     ...(search.q ? { q: search.q } : {}),
@@ -42,7 +40,7 @@ export function toListQuery(search: CatalogSearch): ListNftsQuery {
 
 const sameValue = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b)
 
-/** RN-16: mudar qualquer campo exceto `page` zera `page`. */
+/** Mudar qualquer campo exceto `page` zera `page`. */
 export function patchSearch(current: CatalogSearch, patch: Partial<CatalogSearch>): CatalogSearch {
   const next = { ...current, ...patch }
   const filtersChanged = (Object.keys(patch) as Array<keyof CatalogSearch>).some(
@@ -54,7 +52,7 @@ export function patchSearch(current: CatalogSearch, patch: Partial<CatalogSearch
 // Controle e espaço são removidos pelo parser de URL do navegador: `/\t/evil.com` vira `//evil.com`.
 const INTERNAL_PATH = /^\/(?![/\\])[^\s\p{Cc}]*$/u
 
-/** `redirect` só aceita caminho relativo interno (SDD-03); o resto cai em `/`, evitando open redirect. */
+/** `redirect` só aceita caminho relativo interno; o resto cai em `/`, evitando open redirect. */
 export function safeRedirect(value: unknown): string {
   return typeof value === 'string' && INTERNAL_PATH.test(value) ? value : '/'
 }

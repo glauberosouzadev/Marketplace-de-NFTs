@@ -85,7 +85,6 @@ function nextId(prefix: string, existing: readonly { id: string }[]): string {
   return `${prefix}-${String(last + 1).padStart(3, '0')}`
 }
 
-/** Um registro por usuário e slot: regrava os campos mantendo o id. */
 export function upsertWallet(userId: string, slot: WalletSlot, input: UpsertWalletRequest): Wallet {
   return mutateDb((db) => {
     const current = db.wallets.find((w) => w.userId === userId && w.slot === slot)
@@ -107,7 +106,6 @@ export function rejectNextConnection(): void {
   })
 }
 
-/** Uma conexão por carteira: reconectar regrava a existente. */
 export function connectWallet(
   wallet: Wallet,
   provider: WalletProvider,

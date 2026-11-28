@@ -1,6 +1,5 @@
 import type { FacetsQuery, ListNftsQuery } from '@/contracts'
 
-/** Escopo de dados do carrinho/cotação: visitante (cartId) ou usuário (uid). */
 export type Scope = readonly ['guest', string] | readonly ['user', string]
 
 export const queryKeys = {

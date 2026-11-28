@@ -48,7 +48,6 @@ function expireSession(): void {
   })
 }
 
-/** Aplica `?reset=1` e `?scenario=` na carga e remove ambos da URL (`?panel=0` é do painel). */
 export function applyUrlParams(): void {
   const url = new URL(window.location.href)
   const { searchParams } = url

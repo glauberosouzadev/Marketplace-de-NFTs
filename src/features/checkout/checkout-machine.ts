@@ -1,6 +1,5 @@
 import type { OrderStatus } from '@/contracts'
 
-/** Estados do checkout (SDD-08). `confirmed` e `rejected` são terminais. */
 export type CheckoutStatus =
   | 'editing'
   | 'reviewing'
@@ -53,10 +52,9 @@ const AFTER_DEFINITIVE: Record<DefinitiveOrderError, CheckoutStatus> = {
 const REVIEWABLE: ReadonlySet<CheckoutStatus> = new Set(['editing', 'reviewing', 'stale'])
 const SENDING: ReadonlySet<CheckoutStatus> = new Set(['submitting', 'verifying'])
 
-/** Campos ficam travados enquanto há tentativa em curso ou pedido criado. */
 export const canEditFields = (status: CheckoutStatus): boolean => REVIEWABLE.has(status)
 
-/** Encerra a tentativa: a próxima confirmação gera nova chave (RN-07, ADR 0004). */
+/** Encerra a tentativa: a próxima confirmação gera nova chave de idempotência. */
 function withoutAttempt<S extends CheckoutMachineState>(state: S, status: CheckoutStatus): S {
   const next: S = { ...state, status }
   delete next.idempotencyKey
@@ -65,10 +63,7 @@ function withoutAttempt<S extends CheckoutMachineState>(state: S, status: Checko
   return next
 }
 
-/**
- * Reducer puro do SDD-08: evento fora do estado esperado devolve o mesmo objeto. Campos além
- * da máquina (o rascunho) são preservados.
- */
+/** Reducer puro: evento fora do estado esperado devolve o mesmo objeto; o rascunho é preservado. */
 export function checkoutReducer<S extends CheckoutMachineState>(state: S, event: CheckoutEvent): S {
   switch (event.type) {
     case 'EDIT':

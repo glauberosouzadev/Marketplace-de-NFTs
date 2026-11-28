@@ -6,7 +6,6 @@ import { OutOfScopeButton } from './out-of-scope'
 const itemClass =
   'grid size-12 place-items-center rounded-full text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
-/** Tab bar mobile/tablet; a rota decide onde exibi-la (Início e Favoritos). */
 export function TabBar() {
   return (
     <nav

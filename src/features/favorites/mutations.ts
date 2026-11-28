@@ -8,7 +8,6 @@ import { noticeBus } from '@/realtime/notices'
 
 export interface ToggleFavoriteVars {
   nft: NftSummary
-  /** Estado desejado após o clique. */
   favorite: boolean
 }
 
@@ -43,7 +42,7 @@ function failureText(nft: NftSummary, favorite: boolean, error: unknown): string
 }
 
 /**
- * Otimista (SDD-06), sem retry. `scope` por usuário serializa as requisições: o servidor
+ * Otimista, sem retry. `scope` por usuário serializa as requisições: o servidor
  * recebe os cliques na ordem e termina no estado do último. Rollback e invalidação esperam
  * o último toggle pendente para não desfazer nem sobrescrever um patch mais novo.
  */

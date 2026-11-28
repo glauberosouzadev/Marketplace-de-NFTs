@@ -7,7 +7,6 @@ const EMPTY_CART_REASON = 'Adicione ao menos um NFT ao carrinho para finalizar.'
 
 const isDesktop = (page: Page) => (page.viewportSize()?.width ?? 0) >= DESKTOP_MIN
 
-/** Tab até o alvo receber foco; o limite evita laço infinito se o foco nunca chegar. */
 async function tabUntilFocused(page: Page, target: ReturnType<Page['locator']>, max = 60) {
   for (let i = 0; i < max; i += 1) {
     await page.keyboard.press('Tab')
@@ -16,7 +15,6 @@ async function tabUntilFocused(page: Page, target: ReturnType<Page['locator']>, 
   throw new Error(`foco não chegou ao alvo em ${max} Tabs`)
 }
 
-/** Tab dentro do diálogo: o foco nunca pode sair dele, mesmo após mais Tabs que elementos. */
 async function expectFocusTrapped(page: Page, dialog: ReturnType<Page['getByRole']>, tabs = 25) {
   for (let i = 0; i < tabs; i += 1) {
     await page.keyboard.press('Tab')

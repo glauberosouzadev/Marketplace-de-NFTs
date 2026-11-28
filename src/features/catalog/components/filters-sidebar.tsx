@@ -1,7 +1,6 @@
 import { useCatalogSearch } from '../use-catalog-search'
 import { FiltersPanel } from './filters-panel'
 
-/** ≥ 1024 px (SDD-12): aplica cada alteração direto na URL. */
 export function FiltersSidebar() {
   const { search, update } = useCatalogSearch()
   return (

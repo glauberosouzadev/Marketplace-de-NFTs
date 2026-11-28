@@ -3,7 +3,6 @@ import type { KurioEvent, Nft, Order } from '@/contracts'
 import { applyEvent, type ApplyEventDeps } from './apply-event'
 import { createReconciler, type Reconciler } from './reconciler'
 
-/** O que as leituras REST informam ao reconciliador (versão e, no pedido, status terminal). */
 export interface RestObserver {
   observeNft(nft: Pick<Nft, 'id' | 'version'>): void
   observeOrder(order: Pick<Order, 'id' | 'version' | 'status'>): void

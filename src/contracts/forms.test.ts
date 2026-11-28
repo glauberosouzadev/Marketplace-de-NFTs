@@ -20,14 +20,11 @@ describe('registerSchema', () => {
     expect(registerSchema.safeParse(valid).success).toBe(true)
   })
 
-  it.each(['abc1', 'abcdefgh', '12345678'])(
-    'rejeita senha fora da política Q-27: %s',
-    (password) => {
-      expect(messages({ ...valid, password, confirmPassword: password }).password).toBe(
-        PASSWORD_POLICY_MESSAGE,
-      )
-    },
-  )
+  it.each(['abc1', 'abcdefgh', '12345678'])('rejeita senha fora da política: %s', (password) => {
+    expect(messages({ ...valid, password, confirmPassword: password }).password).toBe(
+      PASSWORD_POLICY_MESSAGE,
+    )
+  })
 
   it('aceita exatamente 8 caracteres com letra e número', () => {
     expect(
@@ -109,7 +106,7 @@ describe('profileSchema', () => {
     })
   })
 
-  it('aplica a política Q-27 à nova senha', () => {
+  it('aplica a política de senha à nova senha', () => {
     const weak = { ...passwords, newPassword: 'abcdefgh', confirmPassword: 'abcdefgh' }
     expect(issues({ ...profile, ...weak })).toEqual({ newPassword: PASSWORD_POLICY_MESSAGE })
   })

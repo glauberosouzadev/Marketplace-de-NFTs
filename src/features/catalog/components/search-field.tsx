@@ -22,7 +22,6 @@ export function SearchField({ placeholder, className, focusOnMount, onEscape }: 
   const input = useRef<HTMLInputElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
-  // Voltar/avançar altera `q` na URL: o rascunho acompanha.
   if (search.q !== seenQ) {
     setSeenQ(search.q)
     setDraft(search.q)
@@ -50,7 +49,6 @@ export function SearchField({ placeholder, className, focusOnMount, onEscape }: 
     current.current.update({ q: value }, { replace })
   }
 
-  // Ao sair do campo (blur/Escape) só grava texto alterado e diferente do `q` da URL.
   const flush = () => {
     if (pending.current !== null) commit(pending.current, true)
   }
@@ -86,7 +84,7 @@ export function SearchField({ placeholder, className, focusOnMount, onEscape }: 
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={onKeyDown}
         onBlur={flush}
-        className="bg-card max-lg:h-11 max-lg:border-transparent pl-11"
+        className="bg-card pl-11 max-lg:h-11 max-lg:border-transparent"
       />
     </div>
   )

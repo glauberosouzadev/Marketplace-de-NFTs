@@ -10,7 +10,6 @@ export const NO_DISCOUNT_TEXT = '(-) 0 ETH'
 
 export const EMPTY_COUPON_TEXT = 'Digite um código promocional.'
 
-/** COUPON_INVALID e COUPON_EXPIRED têm mensagens distintas na tabela única (TSD-10). */
 export const couponErrorMessage = (error: unknown): string =>
   errorMessage(isApiError(error) ? error.code : 'TRANSIENT')
 
@@ -32,7 +31,6 @@ const BLOCKING: ReadonlySet<QuoteIssueType> = new Set(['SOLD_OUT', 'QUANTITY_EXC
 
 export const isBlockingIssue = (issue: QuoteIssue): boolean => BLOCKING.has(issue.type)
 
-/** FR-55: item esgotado ou acima do disponível impede finalizar até o carrinho ser ajustado. */
 export const hasBlockingIssue = (quote: Quote): boolean => quote.issues.some(isBlockingIssue)
 
 export const checkoutHref = (authenticated: boolean): string =>
@@ -42,7 +40,6 @@ export const EMPTY_CART_REASON = 'Adicione ao menos um NFT ao carrinho para fina
 export const QUOTE_PENDING_REASON = 'Calculando o resumo do pedido.'
 export const QUOTE_UNAVAILABLE_REASON = 'Resumo indisponível. Tente novamente para finalizar.'
 
-/** Motivo do bloqueio quando não há aviso de cotação para descrevê-lo. */
 export function checkoutBlockReason(state: {
   empty: boolean
   pending: boolean
