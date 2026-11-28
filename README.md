@@ -2,7 +2,7 @@
 
 Front-end de um marketplace de NFTs (desafio técnico). Catálogo, detalhe, carrinho, cotação, checkout, pedido com tempo real, favoritos, perfil e carteiras. Não há backend: a API REST e os eventos Socket.IO são simulados no navegador com MSW. Todos os dados e credenciais são fictícios.
 
-- URL pública: <!-- TODO-0079: URL pública (remover este marcador) -->
+- URL pública: https://marketplace-de-nf-ts-two.vercel.app
 - Arquitetura, contratos, políticas de sessão/carrinho/cache e decisões: `ARCHITECTURE.md`.
 
 ## Pré-requisitos
@@ -77,9 +77,11 @@ npm run lighthouse -- --url=https://exemplo.invalid   # ou BASE_URL=...; mede um
 
 `--pages` e `--profiles` aceitam nomes separados por vírgula (`inicio`, `detalhe`; `mobile`, `desktop`). O painel é desligado com `?panel=0` porque é ferramenta de demonstração.
 
+Medição na URL pública (28/11/2026, mediana de 3): Perf mobile 97 e desktop 100; A11y, BP e SEO 100; detalhes em `lighthouse/summary.md`.
+
 ## Testes E2E
 
-Playwright com Chromium, projetos `desktop` e `mobile`, relatório HTML (`npm run test:e2e:report`) e traces nas falhas. Specs em `tests/e2e/`:
+Playwright com Chromium, projetos `desktop` e `mobile`, relatório HTML (`npm run test:e2e:report`) e traces nas falhas. As baselines visuais são geradas por plataforma (`tests/e2e/__screenshots__/<plataforma>/<projeto>/`; as versionadas são do macOS): em outro sistema, rode `npm run test:e2e:update` antes de `npm run test:e2e`. Specs em `tests/e2e/`:
 
 | #   | Cenário do enunciado                                             | Arquivo                                                                                     |
 | --- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -150,11 +152,3 @@ lighthouse      configuração e relatórios
 ```
 
 Os mocks ficam na camada de rede (MSW) em `src/mocks`, nunca em componentes ou hooks.
-
-## Limitações
-
-- O estado do mock é por aba: eventos não cruzam abas. Use uma aba só.
-- O `setOffline` do Playwright não afeta respostas do MSW; offline é simulado pelo cenário (S-03) e por `dropRealtime`.
-- Navegação privada de alguns navegadores bloqueia o Service Worker, e sem ele os mocks não iniciam.
-- As baselines visuais dependem do sistema operacional (seguem o `snapshotPathTemplate` do Playwright (`tests/e2e/__screenshots__/<plataforma>/<projeto>/`)). Em outra plataforma, gere as suas com `npm run test:e2e:update` antes de rodar `npm run test:e2e`.
-- O painel de cenários é ferramenta de demonstração, não faz parte do produto.
