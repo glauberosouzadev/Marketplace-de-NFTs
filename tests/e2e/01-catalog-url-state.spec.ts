@@ -21,7 +21,6 @@ const cardPrices = async (page: Page): Promise<string[]> =>
       }),
     )
 const search = (page: Page): URLSearchParams => new URL(page.url()).searchParams
-/** Listas vão na URL como JSON (`network=["polygon"]`) ou como valor repetido. */
 const listParam = (params: URLSearchParams, key: string): string[] =>
   params.getAll(key).flatMap((value) => {
     try {
@@ -33,7 +32,6 @@ const listParam = (params: URLSearchParams, key: string): string[] =>
   })
 const updating = (page: Page) => catalog(page).getByRole('status')
 
-/** Preço decimal ("1.19 ETH") em unidades de 1e-18, sem `number`/`parseFloat`. */
 function toUnits(text: string): bigint {
   const [whole = '0', fraction = ''] = text
     .replace(/\s*ETH$/, '')
@@ -46,7 +44,6 @@ async function prices(page: Page): Promise<bigint[]> {
   return (await cardPrices(page)).map(toUnits)
 }
 
-/** Registra as consultas `GET /nfts?...` (a listagem, não facetas nem destaques). */
 function trackListRequests(page: Page): Request[] {
   const requests: Request[] = []
   page.on('request', (request) => {
@@ -63,7 +60,6 @@ async function openFilters(page: Page): Promise<void> {
   }
 }
 
-/** Escopo dos filtros: sidebar no desktop, drawer no mobile. */
 const filtersScope = (page: Page) =>
   isDesktop(page)
     ? page.getByRole('complementary', { name: 'Filtros' })
@@ -76,7 +72,6 @@ interface FilterChoice {
   minPageUps?: number
 }
 
-/** No desktop cada clique grava na URL; no mobile tudo vai de uma vez em "Aplicar filtros". */
 async function chooseFilters(page: Page, choice: FilterChoice): Promise<void> {
   await openFilters(page)
   const scope = filtersScope(page)
@@ -168,7 +163,10 @@ test.describe('@main E2E-01 catálogo com estado na URL', () => {
 
     await page.getByRole('tab', { name: 'Em alta' }).click()
 
-    await expect(page.getByRole('tab', { name: 'Em alta' })).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByRole('tab', { name: 'Em alta' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
     await expect.poll(() => search(page).get('tab')).toBe('trending')
     await expect.poll(() => cardNames(page).allTextContents()).not.toEqual(before)
   })
@@ -294,7 +292,7 @@ test.describe('@main E2E-01 catálogo com estado na URL', () => {
   })
 
   test('voltar, avançar e recarregar restauram ordenação e página', async ({ page }) => {
-    // Sem filtros o catálogo tem 3 páginas (SDD-11): a paginação sempre existe.
+    // Sem filtros o catálogo tem 3 páginas: a paginação sempre existe.
     await loadCatalog(page)
     const recentNames = await cardNames(page).allTextContents()
 

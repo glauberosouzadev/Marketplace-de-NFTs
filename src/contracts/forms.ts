@@ -1,6 +1,5 @@
 import { z } from 'zod'
 
-/** Q-27: mínimo de 8 caracteres com letra e número. */
 export const PASSWORD_POLICY_MESSAGE = 'Mínimo de 8 caracteres com letra e número'
 const PASSWORD_POLICY = /^(?=.*\p{L})(?=.*\d).{8,}$/u
 
@@ -37,10 +36,7 @@ export const PROFILE_PASSWORD_FIELDS = [
 const isPasswordIssue = (path: readonly PropertyKey[] = []) =>
   (PROFILE_PASSWORD_FIELDS as readonly PropertyKey[]).includes(path[0] as PropertyKey)
 
-/**
- * `ensName` guarda só o nome antes de `.eth` (o sufixo é fixo no formulário).
- * Senha é opcional, mas preencher qualquer campo dela exige os três (FR-51).
- */
+/** `ensName` guarda só o nome antes de `.eth`; senha é opcional, mas preencher um campo dela exige os três. */
 export const profileSchema = z
   .object({
     displayName: requiredText,

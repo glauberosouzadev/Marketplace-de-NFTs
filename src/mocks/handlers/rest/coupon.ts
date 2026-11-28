@@ -19,10 +19,10 @@ export const couponHandlers = [
       const { code } = await readBody(request)
       const trimmed = typeof code === 'string' ? code.trim() : ''
       if (trimmed === '') return invalid()
-      const { status } = checkCoupon(getDb().coupons, trimmed, Date.now())
+      const { status, coupon } = checkCoupon(getDb().coupons, trimmed, Date.now())
       if (status === 'invalid') return invalid()
       if (status === 'expired') return expired()
-      return HttpResponse.json(setCartCoupon(owner, trimmed))
+      return HttpResponse.json(setCartCoupon(owner, coupon?.code ?? trimmed))
     }),
   ),
   http.delete(

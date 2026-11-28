@@ -5,7 +5,6 @@ import { getOrder } from '@/http/endpoints/orders'
 import { useRestObserver } from '@/realtime/realtime-provider'
 import type { RestObserver } from '@/realtime/realtime-sync'
 
-/** Recebe só o necessário do reconciliador; a instância real vem de `useRestObserver`. */
 export type OrderObserver = Pick<RestObserver, 'observeOrder'>
 
 export const orderQuery = (uid: string, id: string, observer: OrderObserver) =>

@@ -28,7 +28,6 @@ async function waitForFavoritePersisted(page: Page): Promise<void> {
     .toContain('nft-')
 }
 
-/** Favorita o primeiro card do catálogo e devolve o nome do NFT. */
 async function favoriteFirst(page: Page): Promise<string> {
   const button = heart(page)
   const label = (await button.getAttribute('aria-label')) ?? ''

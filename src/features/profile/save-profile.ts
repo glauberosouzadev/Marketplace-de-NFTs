@@ -15,7 +15,6 @@ export interface SaveProfileDeps {
   changePassword: (body: ChangePasswordRequest) => Promise<void>
 }
 
-/** PATCH do perfil primeiro; a senha só vai se ele passou e algum campo dela foi preenchido. */
 export async function saveProfile(
   values: ProfileFormValues,
   deps: SaveProfileDeps,
@@ -37,7 +36,7 @@ export async function saveProfile(
 
 /**
  * A senha vai direto ao endpoint, fora do `useMutation`: assim ela não fica nas
- * `variables` do MutationCache (RN-15).
+ * `variables` do MutationCache.
  */
 export function useSaveProfile(uid: string) {
   const { mutateAsync: updateProfile } = useUpdateProfile(uid)

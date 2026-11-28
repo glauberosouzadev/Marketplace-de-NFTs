@@ -5,6 +5,7 @@ import {
   canIncrement,
   fitToLimit,
   limitMessage,
+  normalizeQuantityDraft,
   parseQuantity,
   resolveEdition,
 } from './quantity'
@@ -20,7 +21,7 @@ const edition = (id: string, available: number): Edition => ({
 
 const editions = [edition('e1', 0), edition('e2', 3), edition('e3', 50)]
 
-describe('resolveEdition (FR-11)', () => {
+describe('resolveEdition', () => {
   it('usa a edição da URL quando disponível', () => {
     expect(resolveEdition(editions, 'e3')?.id).toBe('e3')
   })
@@ -36,7 +37,7 @@ describe('resolveEdition (FR-11)', () => {
   })
 })
 
-describe('parseQuantity (RN-02)', () => {
+describe('parseQuantity', () => {
   it('aceita inteiros de 1 até o disponível', () => {
     expect(parseQuantity('1', 3)).toEqual({ ok: true, value: 1 })
     expect(parseQuantity(' 3 ', 3)).toEqual({ ok: true, value: 3 })
@@ -52,7 +53,7 @@ describe('parseQuantity (RN-02)', () => {
   })
 })
 
-describe('limites do stepper (FR-12)', () => {
+describe('limites do stepper', () => {
   it('"+" para no limite e "−" não passa de 1', () => {
     expect(canIncrement(2, 3)).toBe(true)
     expect(canIncrement(3, 3)).toBe(false)
@@ -67,5 +68,17 @@ describe('limites do stepper (FR-12)', () => {
   it('troca de edição reduz ao novo limite e sinaliza o ajuste', () => {
     expect(fitToLimit(5, 10)).toEqual({ value: 5, adjusted: false })
     expect(fitToLimit(5, 3)).toEqual({ value: 3, adjusted: true })
+  })
+})
+
+describe('normalizeQuantityDraft', () => {
+  it.each([
+    ['0', '1'],
+    ['abc', '1'],
+    ['-3', '1'],
+    ['999', '3'],
+    [' 2 ', '2'],
+  ])('"%s" vira "%s" com teto 3', (input, expected) => {
+    expect(normalizeQuantityDraft(input, 3)).toBe(expected)
   })
 })

@@ -93,7 +93,6 @@ const invalid = (fieldErrors: FieldErrors): Response =>
 
 type Dimension = 'collection' | 'network' | 'price'
 
-/** Aplica os filtros, ignorando as dimensões em `skip` (usado pelas facetas). */
 function applyFilters(nfts: Nft[], filters: NftFilters, skip: Dimension[] = []): Nft[] {
   const { q, collection, network, priceMin, priceMax, tab } = filters
   const term = q ? normalize(q) : null

@@ -4,7 +4,7 @@ import { nftQuery } from '@/features/nft-detail/queries'
 import { shouldRetry } from '@/app/query-client'
 import { facetsQuery, featuredQuery, nftsQuery } from './queries'
 
-describe('opções das queries (SDD-06)', () => {
+describe('opções das queries', () => {
   it('catálogo: staleTime 30 s e placeholderData', () => {
     const o = nftsQuery({ page: 1, pageSize: 12 } as never)
     expect(o.staleTime).toBe(30_000)

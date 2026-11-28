@@ -30,7 +30,6 @@ export function PriceRangeField({
   const [range, setRange] = useState<Range>(applied)
   const [seen, setSeen] = useState(applied.join(':'))
 
-  // URL ou limites mudaram (voltar/avançar, outro filtro): o rascunho acompanha.
   if (applied.join(':') !== seen) {
     setSeen(applied.join(':'))
     setRange(applied)

@@ -8,7 +8,7 @@ import type { CheckoutStatus } from '../checkout-machine'
 interface OrderStatusPanelProps {
   status: CheckoutStatus
   error: ApiError | null
-  /** Resultado desconhecido: reenvia a mesma chave (RN-07). */
+  /** Resultado desconhecido: reenvia a mesma chave. */
   onResend: () => void
   /** Recusado: nova tentativa explícita, com nova chave. */
   onRetry: () => void
@@ -23,7 +23,6 @@ function statusText(status: CheckoutStatus, error: ApiError | null): string | nu
   return null
 }
 
-/** FR-33: estado do pedido em texto na região `status` (nunca só por cor). */
 export function OrderStatusPanel({ status, error, onResend, onRetry, ref }: OrderStatusPanelProps) {
   const text = statusText(status, error)
   const action = status === 'verifying' ? onResend : status === 'rejected' ? onRetry : null

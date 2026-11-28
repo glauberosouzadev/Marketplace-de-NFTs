@@ -74,7 +74,6 @@ function WalletBadges() {
   )
 }
 
-/** Rodapé desktop (>= 1024 px), conforme desktop-pagamento.png; só 'Lista de interesse' navega; o resto é inerte (Q-08). */
 export function Footer() {
   return (
     <footer className="mx-auto mt-20 hidden w-full max-w-[1200px] pb-6 lg:block">

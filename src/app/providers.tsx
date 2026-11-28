@@ -21,7 +21,7 @@ import { createRealtimeSync } from '@/realtime/realtime-sync'
 import { queryClient } from './query-client'
 import { router } from './router'
 
-// Import dinâmico: o socket só pode carregar depois do start dos mocks (SDD-13).
+// Import dinâmico: o socket só pode carregar depois do start dos mocks.
 const loadSocket = () => import('@/realtime/socket')
 
 const realtimeSync = createRealtimeSync({
@@ -68,7 +68,6 @@ const sessionTeardown = createSessionTeardown({
 
 setSessionExpiredHandler(() => void sessionTeardown.expireSession(router.state.location.href))
 
-/** Login troca o escopo sem passar pelo teardown: reconecta com o token novo (SDD-09). */
 function RealtimeSessionScope() {
   const uid = useSession().data?.id ?? null
   useEffect(() => {

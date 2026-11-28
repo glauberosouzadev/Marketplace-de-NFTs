@@ -9,7 +9,7 @@ interface ExplorerLinkProps {
 
 const isHttps = (url: string): boolean => URL.canParse(url) && new URL(url).protocol === 'https:'
 
-/** Q-22: destino fictício, marcado como simulado para não sugerir uma transação real. */
+/** Destino fictício, marcado como simulado para não sugerir uma transação real. */
 export function ExplorerLink({ network, url }: ExplorerLinkProps) {
   if (!isHttps(url))
     return (

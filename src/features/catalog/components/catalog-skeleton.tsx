@@ -2,7 +2,6 @@ import { CATALOG_PAGE_SIZE } from '@/contracts'
 import { Skeleton } from '@/ui/skeleton'
 import { GRID_CLASS } from './nft-grid'
 
-/** Mesmas dimensões do card: imagem 1:1, linha de nome e de preço. */
 export function CatalogSkeleton() {
   return (
     <ul aria-busy="true" aria-label="Carregando NFTs" className={GRID_CLASS}>

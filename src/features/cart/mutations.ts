@@ -17,7 +17,6 @@ import {
 import { isApiError } from '@/http/normalize-error'
 import { getGuestCartId, getSession } from '@/lib/storage'
 
-/** Escopo do carrinho: usuário com sessão ou visitante pelo `kurio:guestCartId` (SDD-06). */
 export function currentCartScope(): Scope {
   const session = getSession()
   return session ? ['user', session.uid] : ['guest', getGuestCartId()]
@@ -27,13 +26,10 @@ interface CartMutationContext {
   scope: Scope
 }
 
-export const isAvailabilityConflict = (error: unknown): error is ApiError =>
+const isAvailabilityConflict = (error: unknown): error is ApiError =>
   isApiError(error) && error.code === 'AVAILABILITY_CONFLICT'
 
-/**
- * Sem retry; sucesso invalida o carrinho do escopo capturado em `onMutate`
- * (login/logout durante o request não desvia a invalidação); 409 só revalida o NFT.
- */
+/** Sem retry; invalida o carrinho do escopo capturado em `onMutate` (login/logout em voo não desvia); 409 só revalida o NFT. */
 export const addToCartMutation = (client: QueryClient, scope: () => Scope = currentCartScope) => ({
   mutationFn: (body: AddCartItemRequest): Promise<CartResponse> => addCartItem(body),
   retry: 0,

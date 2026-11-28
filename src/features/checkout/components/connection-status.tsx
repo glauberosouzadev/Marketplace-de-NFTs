@@ -3,7 +3,6 @@ import { PHASE_LABEL, blockMessage, isFailure, type ConnectionState } from '../w
 
 interface ConnectionStatusProps {
   state: ConnectionState
-  /** Há carteira, provedor e rede escolhidos. */
   canConnect: boolean
   /** O usuário já tentou confirmar a compra: o bloqueio passa a ser explicado. */
   attempted: boolean

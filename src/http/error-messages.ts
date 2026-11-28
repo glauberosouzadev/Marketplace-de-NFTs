@@ -24,13 +24,11 @@ export function isErrorCode(value: unknown): value is ErrorCode {
   return typeof value === 'string' && ERROR_CODES.has(value)
 }
 
-/** Estados do pedido sem código de erro (FR-33); textos próprios, fora do Figma. */
 export const ORDER_STATUS_MESSAGES = {
   pending: 'Aguardando confirmação do pagamento…',
   rejected: 'Pagamento recusado. Seus itens continuam no carrinho.',
 } as const
 
-/** Tabela única de mensagens em pt-BR (TSD-10). */
 export function errorMessage(code: ErrorCode): string {
   return MESSAGES[code]
 }

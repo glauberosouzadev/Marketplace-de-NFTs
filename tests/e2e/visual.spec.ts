@@ -53,7 +53,9 @@ test.describe('regressão visual @main', () => {
     for (const path of SEED_NFTS) await addToCart(page, path)
     await gotoApp(page, '/carrinho')
     await expect(page.getByRole('heading', { level: 1, name: 'Carrinho de NFTs' })).toBeVisible()
-    await expect(page.getByRole('listitem').filter({ has: page.getByRole('heading') })).toHaveCount(2)
+    await expect(page.getByRole('listitem').filter({ has: page.getByRole('heading') })).toHaveCount(
+      2,
+    )
     await capture(page, 'carrinho.png')
   })
 

@@ -9,7 +9,6 @@ import type {
   WalletConnection,
 } from '@/contracts'
 
-/** Usuário do mock: guarda só hash + salt da senha (RN-15). */
 export interface MockUser extends User {
   passwordHash: string
   salt: string
@@ -30,12 +29,10 @@ export interface MockCoupon {
 
 export const SCHEMA_VERSION = 1
 
-export interface MockMeta {
-  /** Contador monotônico para ids de evento. */
+interface MockMeta {
   eventSeq: number
   schemaVersion: number
   scenario: string
-  /** A próxima conexão de carteira será recusada (uma única vez). */
   rejectNextConnection: boolean
 }
 

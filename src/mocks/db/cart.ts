@@ -30,7 +30,6 @@ function snapshot(db: DbState, cart: Cart): Cart {
   return copy
 }
 
-/** Carrinho do dono; criado vazio na primeira consulta. */
 export const getOrCreateCart = (owner: CartOwner): Cart =>
   mutateDb((db) => snapshot(db, ensureCart(db, owner)))
 
@@ -46,7 +45,6 @@ export function toCartItem(nft: Nft, edition: Edition, quantity: number): CartIt
   }
 }
 
-/** Define a quantidade absoluta da linha (cria ou substitui) e sobe a versão. */
 export function setCartLine(owner: CartOwner, item: CartItem): Cart {
   return mutateDb((db) => {
     const cart = ensureCart(db, owner)
@@ -70,7 +68,6 @@ export function removeCartLine(owner: CartOwner, nftId: string, editionId: strin
 export const findCartLine = (cart: Cart, nftId: string, editionId: string): CartItem | undefined =>
   cart.items.find(sameLine(nftId, editionId))
 
-/** `code` ausente remove o cupom; ambos sobem a versão porque mudam a cotação. */
 export function setCartCoupon(owner: CartOwner, code: string | undefined): Cart {
   return mutateDb((db) => {
     const cart = ensureCart(db, owner)

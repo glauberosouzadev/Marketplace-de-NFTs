@@ -1,7 +1,6 @@
 import { useRouter } from '@tanstack/react-router'
 import { ChevronLeft } from 'lucide-react'
 
-/** Botão de voltar circular das telas sem tab bar (SDD-12); só abaixo de 1024 px. */
 export function BackButton() {
   const router = useRouter()
   return (

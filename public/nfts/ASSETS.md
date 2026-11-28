@@ -16,4 +16,4 @@ Origem: o Figma original esta inacessivel (sem permissao; limite do MCP atingido
 
 Notas: os retratos 01, 03 e 07 sao a mesma arte (macaco de jaqueta verde) em enquadramentos distintos, assim como 02/04/08 (chapeu) e 05/09 (fones; arquivos identicos, ver tabela), alem do 06 (Ivory Baron, macaco preto), a 4a arte unica; o layout usa so 4 artes. A largura do detalhe (450) e ampliacao, nao ganho de informacao. Os cantos arredondados foram removidos por recorte interno (8-14 px).
 
-Outros: `../icons/thank-you.png` (recorte de `desktop-confirmacao-de-pedido.png`, alfa extraida do fundo, 2x ampliado, cor #D28A4C); `../icons/google.svg` e `../icons/facebook.svg` (SVG simples redesenhados, nao exportados do Figma; Facebook so o "f"); `../favicon.svg` (criado, "K" em laranja; nao e do Figma); `../robots.txt` (Allow: /). Marca KURIO e texto, sem arquivo.
+Outros: `../icons/thank-you.png` (recorte de `desktop-confirmacao-de-pedido.png`, alfa extraida do fundo, 2x ampliado, cor #D28A4C); `../favicon.svg` (criado, "K" em laranja; nao e do Figma); `../robots.txt` (Allow: /). Marca KURIO e texto, sem arquivo.

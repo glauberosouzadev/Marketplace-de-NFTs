@@ -89,11 +89,9 @@ export function requestFingerprintOf(request: CreateOrderRequest): Promise<strin
   )
 }
 
-export type IdempotencyMatch =
-  { kind: 'replay'; order: Order } | { kind: 'conflict' } | { kind: 'new' }
+type IdempotencyMatch = { kind: 'replay'; order: Order } | { kind: 'conflict' } | { kind: 'new' }
 
-/** As três regras de idempotência (SDD-08), com a chave no escopo do usuário. */
-export function matchIdempotency(
+function matchIdempotency(
   orders: readonly Order[],
   userId: string,
   idempotencyKey: string,
@@ -219,7 +217,6 @@ export type SettlementStatus = Exclude<OrderStatus, 'pending'>
 
 export interface Settlement {
   order: Order
-  /** NFTs com disponibilidade decrementada pela confirmação. */
   nfts: Nft[]
 }
 
@@ -228,8 +225,8 @@ export const REJECT_REASON = 'Pagamento recusado pela simulação'
 const simulatedTxHash = (): string =>
   `0x${crypto.randomUUID()}${crypto.randomUUID()}`.replace(/-/g, '')
 
-/** Domínio `.invalid`: o link nunca aponta para um explorador real (Q-22). */
-export const explorerUrlOf = (network: Network, txHash: string): string =>
+/** Domínio `.invalid`: o link nunca aponta para um explorador real. */
+const explorerUrlOf = (network: Network, txHash: string): string =>
   `https://explorer.kurio.invalid/${network}/tx/${txHash}`
 
 function decrementAvailability(db: DbState, order: Order): Nft[] {
@@ -248,7 +245,7 @@ function decrementAvailability(db: DbState, order: Order): Nft[] {
   return [...touched.values()]
 }
 
-/** Baixa só as linhas e quantidades compradas (RN-10); itens adicionados depois permanecem. */
+/** Baixa só as linhas e quantidades compradas; itens adicionados depois permanecem. */
 function removePurchased(db: DbState, order: Order): void {
   const cart = db.carts.find((c) => c.owner === `user:${order.userId}`)
   if (!cart) return
@@ -261,7 +258,6 @@ function removePurchased(db: DbState, order: Order): void {
   cart.version = nextVersion(cart.version)
 }
 
-/** Liquidação simulada; `null` se o pedido não existe ou já é terminal (nada muda). */
 export function settleOrder(
   orderId: string,
   status: SettlementStatus,

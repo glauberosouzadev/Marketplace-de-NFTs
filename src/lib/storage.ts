@@ -1,4 +1,3 @@
-/** Único ponto de acesso ao localStorage (TSD-10). Chaves `kurio:*`. */
 export interface StoredSession {
   token: string
   uid: string
@@ -58,7 +57,6 @@ export function getGuestCartId(): string {
   return id
 }
 
-/** Após o merge no login/cadastro; o próximo visitante ganha novo id sob demanda. */
 export function clearGuestCartId(): void {
   remove(KEYS.guestCartId)
 }
@@ -97,7 +95,6 @@ export function clearCheckoutDraft(uid: string): void {
   remove(checkoutKey(uid))
 }
 
-/** Logout/troca de usuário (SDD-07): sessão e todo `kurio:u:<uid>:*`. */
 export function clearUserStorage(uid: string | null): void {
   clearSession()
   if (uid === null) return
@@ -105,7 +102,6 @@ export function clearUserStorage(uid: string | null): void {
   keysMatching((key) => key.startsWith(prefix)).forEach(remove)
 }
 
-/** No login: descarta o contexto de outros usuários (ex.: deixado por uma expiração). */
 export function clearOtherUsersStorage(uid: string): void {
   const own = userPrefix(uid)
   keysMatching((key) => key.startsWith(USER_PREFIX) && !key.startsWith(own)).forEach(remove)

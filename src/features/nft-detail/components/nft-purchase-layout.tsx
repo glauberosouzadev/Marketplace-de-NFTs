@@ -28,7 +28,6 @@ interface NftPurchaseLayoutProps {
   onEditionChange: (editionId: string) => void
 }
 
-/** Estado de compra do detalhe: edição (na URL), quantidade e adicionar ao carrinho (FR-11..13). */
 export function NftPurchaseLayout({ nft, editionId, onEditionChange }: NftPurchaseLayoutProps) {
   const [draft, setDraft] = useState('1')
   const addToCart = useAddToCart()

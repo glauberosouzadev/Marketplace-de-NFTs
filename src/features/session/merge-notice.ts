@@ -20,7 +20,6 @@ function describeAdjustment(adjustment: CartAdjustment, nameOf: NftNameResolver)
   }
 }
 
-/** Texto único (pt-BR) do merge de carrinhos; `null` quando não houve ajuste. */
 export function mergeNoticeText(
   adjustments: readonly CartAdjustment[],
   nameOf: NftNameResolver = () => undefined,

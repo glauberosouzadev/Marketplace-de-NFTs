@@ -50,7 +50,10 @@ test.describe('@main filtros estáveis durante a atualização das facets', () =
       w.__flicker = 0
       const root = document.querySelector('aside[aria-label="Filtros"]')!
       const check = () => {
-        if (root.querySelector('[aria-label="Carregando filtros"]') || !root.querySelector('[role="checkbox"]'))
+        if (
+          root.querySelector('[aria-label="Carregando filtros"]') ||
+          !root.querySelector('[role="checkbox"]')
+        )
           w.__flicker++
       }
       new MutationObserver(check).observe(root, { childList: true, subtree: true })
@@ -65,7 +68,9 @@ test.describe('@main filtros estáveis durante a atualização das facets', () =
     await expect(boxes.first()).toBeChecked()
     await expect(boxes).toHaveCount(count)
     await expect(sidebar.getByLabel('Carregando filtros')).toHaveCount(0)
-    expect(await page.evaluate(() => (window as unknown as { __flicker: number }).__flicker)).toBe(0)
+    expect(await page.evaluate(() => (window as unknown as { __flicker: number }).__flicker)).toBe(
+      0,
+    )
   })
 })
 

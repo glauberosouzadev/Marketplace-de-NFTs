@@ -2,7 +2,6 @@ import { CATALOG_PAGE_SIZE } from '@/contracts'
 import { GRID_CLASS } from '@/features/catalog/components/nft-grid'
 import { Skeleton } from '@/ui/skeleton'
 
-/** Mesmas dimensões do card do catálogo. */
 export function FavoritesSkeleton() {
   return (
     <ul aria-busy="true" aria-label="Carregando favoritos" className={GRID_CLASS}>

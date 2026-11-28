@@ -25,7 +25,7 @@ interface FavoriteButtonProps {
   className?: string
 }
 
-/** Visitante vai ao login e volta à página atual; nada é gravado antes (FR-14). */
+/** Visitante vai ao login e volta à página atual; nada é gravado antes. */
 export function FavoriteButton({ nft, className }: FavoriteButtonProps) {
   const router = useRouter()
   const isDesktop = useMediaQuery('(min-width: 1024px)')

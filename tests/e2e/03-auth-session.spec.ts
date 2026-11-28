@@ -251,7 +251,7 @@ test.describe('@main E2E-03 cadastro, login, expiração e troca de usuário', (
     await expect(page).toHaveURL(/\/login\?redirect=%2Fcarrinho(%3Fpanel%3D0)?&reason=expired$/)
     await expectExpiredNotice(page, isMobile)
     expect(await storedUid(page)).toBeNull()
-    // Q-26: a expiração mantém o rascunho do usuário para o relogin.
+    // A expiração mantém o rascunho do usuário para o relogin.
     expect(await userKeys(page, ANA.uid)).toEqual([CHECKOUT_DRAFT(ANA.uid)])
 
     await fillLogin(page, ANA.email, ANA.password)

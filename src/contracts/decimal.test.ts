@@ -4,7 +4,7 @@ import { add, applyBps, compare, mulInt, parse, sub, toString, DecimalError } fr
 const sum = (a: string, b: string) => toString(add(parse(a), parse(b)))
 
 describe('decimal ETH', () => {
-  it('soma sem erro de ponto flutuante (NFR-07)', () => {
+  it('soma sem erro de ponto flutuante', () => {
     expect(sum('0.1', '0.2')).toBe('0.3')
     expect(sum('26.83', '0.016')).toBe('26.846')
   })

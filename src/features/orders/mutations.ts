@@ -1,19 +1,17 @@
-import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query'
+import type { QueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/app/query-keys'
 import type { CreateOrderRequest, OrderResponse } from '@/contracts'
 import { createOrder } from '@/http/endpoints/orders'
 import { isApiError } from '@/http/normalize-error'
-import { useRestObserver } from '@/realtime/realtime-provider'
 import type { OrderObserver } from './queries'
 
-export const CREATE_ORDER_RETRY_LIMIT = 2
+const CREATE_ORDER_RETRY_LIMIT = 2
 
 export interface CreateOrderVars {
   idempotencyKey: string
   body: CreateOrderRequest
 }
 
-/** Só resultado desconhecido (rede, timeout, 5xx) reenvia; 4xx é definitivo (SDD-08). */
 export function shouldRetryCreateOrder(failureCount: number, error: unknown): boolean {
   return (
     isApiError(error) &&
@@ -36,7 +34,3 @@ export const createOrderMutation = (client: QueryClient, uid: string, observer: 
     )
   },
 })
-
-export function useCreateOrderMutation(uid: string) {
-  return useMutation(createOrderMutation(useQueryClient(), uid, useRestObserver()))
-}

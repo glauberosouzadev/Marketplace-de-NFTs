@@ -2,7 +2,9 @@ import { expect, test } from '@playwright/test'
 import { gotoApp } from './support'
 
 test.describe('@main painel de cenários e título por rota', () => {
-  test('sem panel=1 (produção) e com panel=0 o painel não é montado nem baixado', async ({ page }) => {
+  test('sem panel=1 (produção) e com panel=0 o painel não é montado nem baixado', async ({
+    page,
+  }) => {
     const chunks: string[] = []
     page.on('request', (r) => {
       if (/\/mount[-.]/.test(r.url()) || r.url().includes('scenario-panel')) chunks.push(r.url())
@@ -13,7 +15,9 @@ test.describe('@main painel de cenários e título por rota', () => {
     expect(chunks).toEqual([])
   })
 
-  test('sem ?panel=1 o botão Cenários não existe e com ?panel=1 existe (produção)', async ({ page }) => {
+  test('sem ?panel=1 o botão Cenários não existe e com ?panel=1 existe (produção)', async ({
+    page,
+  }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
     await expect(page.getByRole('button', { name: /Cenários/ })).toHaveCount(0)
@@ -24,11 +28,15 @@ test.describe('@main painel de cenários e título por rota', () => {
 
   test('?scenario=S-03 funciona sem painel e o botão segue ausente', async ({ page }) => {
     await page.goto('/?scenario=S-03')
-    await expect(page.getByRole('alert').filter({ hasText: 'Não foi possível carregar os NFTs' })).toBeVisible()
+    await expect(
+      page.getByRole('alert').filter({ hasText: 'Não foi possível carregar os NFTs' }),
+    ).toBeVisible()
     await expect(page.getByRole('button', { name: /Cenários/ })).toHaveCount(0)
   })
 
-  test('com panel=1 o painel aparece colapsado e abre por teclado com aria-expanded', async ({ page }) => {
+  test('com panel=1 o painel aparece colapsado e abre por teclado com aria-expanded', async ({
+    page,
+  }) => {
     await page.goto('/?panel=1')
     const toggle = page.getByRole('button', { name: /^Cenários:/ })
     await expect(toggle).toHaveAttribute('aria-expanded', 'false')

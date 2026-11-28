@@ -28,7 +28,7 @@ function resolve({ element, tag, label }: Opener): HTMLElement | null {
 
 /**
  * Rotas abrem o modal sem `DialogTrigger`: guarda quem tinha o foco na montagem e o devolve ao
- * fechar (SDD-12). `onCloseAutoFocus` vai direto no `DialogContent`. Sem `preventScroll`, o foco
+ * fechar. `onCloseAutoFocus` vai direto no `DialogContent`. Sem `preventScroll`, o foco
  * devolvido rola a página até o gatilho.
  */
 export function useFocusReturn(): (event: Event) => void {

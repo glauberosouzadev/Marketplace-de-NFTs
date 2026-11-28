@@ -22,9 +22,7 @@ interface WalletFormProps {
   uid: string
   slot: WalletSlot
   wallet: Wallet | null
-  /** Caminho interno para voltar após salvar (ex.: o pagamento). */
   returnTo?: string | undefined
-  /** Leva o foco ao primeiro campo ao montar (formulário revelado pelo usuário). */
   focusOnMount?: boolean
 }
 

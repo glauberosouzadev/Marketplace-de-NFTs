@@ -31,7 +31,7 @@ describe('orderQuery', () => {
     expect(observer.observeOrder).toHaveBeenCalledWith(order)
   })
 
-  it('usa staleTime 0 e a chave do SDD-06', () => {
+  it('usa staleTime 0 e a chave com escopo', () => {
     const options = orderQuery('u-1', 'o1', { observeOrder: vi.fn() })
     expect(options.queryKey).toEqual(['user', 'u-1', 'order', 'o1'])
     expect(options.staleTime).toBe(0)

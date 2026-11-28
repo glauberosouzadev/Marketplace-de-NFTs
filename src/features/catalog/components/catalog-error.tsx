@@ -1,6 +1,5 @@
 interface CatalogErrorProps {
   onRetry: () => void
-  /** Aviso acima da grade já exibida (refetch falhou com dados em cache). */
   compact?: boolean
 }
 

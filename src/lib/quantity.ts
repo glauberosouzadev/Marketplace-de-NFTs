@@ -1,11 +1,8 @@
 import type { Edition } from '@/contracts'
 
-/** Regras de edição e quantidade (FR-11, FR-12, RN-02). Funções puras. */
-
 export const isEditionAvailable = (edition: Edition): boolean =>
   !edition.soldOut && edition.available >= 1
 
-/** Edição pedida na URL se existir e estiver disponível; senão, a primeira disponível. */
 export function resolveEdition(
   editions: readonly Edition[],
   requestedId: string | undefined,
@@ -20,7 +17,6 @@ export type QuantityResult =
 
 const INTEGER = /^\d+$/
 
-/** Aceita só inteiros de 1 até `max`; nada é ajustado em silêncio. */
 export function parseQuantity(input: string, max: number): QuantityResult {
   const trimmed = input.trim()
   if (!INTEGER.test(trimmed)) return { ok: false, reason: 'invalid' }
@@ -30,10 +26,16 @@ export function parseQuantity(input: string, max: number): QuantityResult {
   return { ok: true, value }
 }
 
+/** Ao sair do campo: texto, zero e negativos viram 1; acima do teto vira o teto. */
+export function normalizeQuantityDraft(input: string, max: number): string {
+  const parsed = parseQuantity(input, max)
+  if (parsed.ok) return String(parsed.value)
+  return String(parsed.reason === 'above-limit' ? Math.max(1, max) : 1)
+}
+
 export const canIncrement = (quantity: number, max: number): boolean => quantity < max
 export const canDecrement = (quantity: number): boolean => quantity > 1
 
-/** Ao trocar de edição: mantém a quantidade se couber, senão reduz ao novo limite. */
 export function fitToLimit(quantity: number, max: number): { value: number; adjusted: boolean } {
   if (quantity <= max) return { value: Math.max(1, quantity), adjusted: false }
   return { value: Math.max(1, max), adjusted: true }

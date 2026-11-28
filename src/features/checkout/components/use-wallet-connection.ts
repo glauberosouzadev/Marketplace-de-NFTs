@@ -19,7 +19,7 @@ const failureText = (error: unknown): string =>
   errorMessage(isApiError(error) ? error.code : 'TRANSIENT')
 
 /**
- * Conexão simulada da carteira escolhida (SDD-10). Trocar carteira, provedor ou rede
+ * Conexão simulada da carteira escolhida. Trocar carteira, provedor ou rede
  * invalida a conexão; resultado de uma tentativa superada é descartado.
  */
 export function useWalletConnection(
@@ -75,7 +75,7 @@ export function useWalletConnection(
     dispatch({ type: 'DISCONNECTED' })
   }
 
-  // 409 WALLET_DISCONNECTED no envio remove a conexão do contexto (SDD-10).
+  // 409 WALLET_DISCONNECTED no envio remove a conexão do contexto.
   const visible = state.phase === 'connected' && !draft.connectionId ? DISCONNECTED : state
 
   return { state: visible, choose, connect, disconnect }

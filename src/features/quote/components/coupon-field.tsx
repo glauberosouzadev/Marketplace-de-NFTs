@@ -23,7 +23,6 @@ interface CouponFieldProps {
   applyDisabled: boolean
 }
 
-/** Cupom salvo no carrinho (PUT/DELETE /cart/coupon); erro não toca resumo nem carrinho (FR-23). */
 export function CouponField({ appliedCode, applyDisabled }: CouponFieldProps) {
   const inputId = useId()
   const errorId = useId()

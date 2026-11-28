@@ -2,7 +2,6 @@ import { Link } from '@tanstack/react-router'
 import { ChevronLeft } from 'lucide-react'
 import { ReceiptView } from './receipt-view'
 
-/** Q-21: abaixo de 1024 px o recibo é uma página, com botão voltar circular ao Início. */
 export function ReceiptPage({ uid, orderId }: { uid: string; orderId: string }) {
   return (
     <main className="mx-auto flex w-full max-w-[414px] flex-1 flex-col gap-4 px-4 py-6">

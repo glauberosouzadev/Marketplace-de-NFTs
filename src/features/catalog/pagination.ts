@@ -1,10 +1,8 @@
-/** Página fora do intervalo volta para a última existente; `null` quando não há correção. */
 export function clampPage(page: number, totalPages: number): number | null {
   const last = Math.max(totalPages, 1)
   return page > last ? last : null
 }
 
-/** Números de página a exibir: janela ao redor da atual, com reticências (`null`). */
 export function pageWindow(current: number, total: number): Array<number | null> {
   if (total <= 5) return Array.from({ length: total }, (_, i) => i + 1)
   const pages = new Set([1, total, current - 1, current, current + 1])

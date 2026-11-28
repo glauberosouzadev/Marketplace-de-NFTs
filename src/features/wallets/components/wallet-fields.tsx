@@ -4,7 +4,7 @@ import { Input } from '@/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/ui/select'
 import { ENS_SUFFIX, type WalletFormValues } from '../validation'
 
-export type TextName = Exclude<keyof WalletFormValues, 'network' | 'provider'>
+type TextName = Exclude<keyof WalletFormValues, 'network' | 'provider'>
 
 interface TextFieldProps {
   control: Control<WalletFormValues>

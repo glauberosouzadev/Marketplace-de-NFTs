@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { loginSchema, type LoginValues } from '@/contracts/forms'
@@ -6,13 +6,12 @@ import { errorMessage } from '@/http/error-messages'
 import { Button } from '@/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/ui/form'
 import { Input } from '@/ui/input'
-import { applyApiError } from '../form-errors'
+import { applyApiError, useClearFormErrorOnEdit } from '../form-errors'
 import { useLogin } from '../mutations'
 import { PasswordInput } from './password-input'
 import { UnavailableButton } from './social-buttons'
 
 interface AuthFormLoginProps {
-  /** Presente quando a sessão expirou: id do aviso, para o modal o incluir na descrição. */
   expiredId: string | undefined
   onSuccess: () => void
 }
@@ -25,14 +24,24 @@ export function AuthFormLogin({ expiredId, onSuccess }: AuthFormLoginProps) {
   const { mutate, isPending } = useLogin()
   const [formError, setFormError] = useState<string | null>(null)
 
-  const submit = form.handleSubmit((values) => {
-    setFormError(null)
-    mutate(values, {
-      onSuccess,
-      // Credencial inválida é genérica: não revela qual campo falhou (FR-40).
-      onError: (error) => setFormError(applyApiError(form, error, [])),
-    })
-  })
+  const clearFormError = useCallback(() => setFormError(null), [])
+  useClearFormErrorOnEdit(form, clearFormError)
+
+  const submit = form.handleSubmit(
+    (values) => {
+      setFormError(null)
+      mutate(values, {
+        onSuccess,
+        // Credencial inválida é genérica: não revela qual campo falhou; o foco volta ao e-mail.
+        onError: (error) => {
+          setFormError(applyApiError(form, error, []))
+          form.setFocus('email')
+        },
+      })
+    },
+    // Erros de campo têm precedência: não coexistem com o erro da API.
+    clearFormError,
+  )
 
   return (
     <Form {...form}>

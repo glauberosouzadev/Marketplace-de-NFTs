@@ -1,6 +1,5 @@
 import { useCartCount, cartCountLabel } from '@/features/cart/use-cart-count'
 
-/** Selo numérico (oculto em 0) e anúncio polite da contagem; o rótulo do link continua "Carrinho". */
 export function CartBadge() {
   const { count, loaded } = useCartCount()
   return (

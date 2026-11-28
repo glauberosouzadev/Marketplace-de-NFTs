@@ -12,7 +12,6 @@ const METRICS = {
   tbt: 'total-blocking-time',
 }
 
-/** Extrai categorias (0-100) e metricas de um relatorio JSON do Lighthouse. */
 export function extractRun(report) {
   const scores = Object.fromEntries(
     CATEGORIES.map((id) => [id, Math.round((report.categories[id]?.score ?? 0) * 100)]),
@@ -23,7 +22,6 @@ export function extractRun(report) {
   return { scores, ...metrics }
 }
 
-/** Mediana por categoria e metrica; `targets` marca atendimento por categoria. */
 export function summarizeRuns(runs, targets) {
   const scores = Object.fromEntries(
     CATEGORIES.map((id) => [id, median(runs.map((run) => run.scores[id]))]),

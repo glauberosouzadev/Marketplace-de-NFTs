@@ -28,7 +28,6 @@ export function saveState(state: DbState): void {
   for (const slice of SLICES) store.setItem(keyOf(slice), JSON.stringify(state[slice]))
 }
 
-/** Restaura do `kurio-mock:*`; devolve `null` se faltar alguma fatia ou houver JSON inválido. */
 export function loadState(): DbState | null {
   const store = storage()
   if (!store) return null

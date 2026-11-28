@@ -1,6 +1,5 @@
 import { Skeleton } from '@/ui/skeleton'
 
-/** Mesmas dimensões do conteúdo: imagem 4:5, título, descrição, 3 linhas e preço. */
 export function NftDetailSkeleton() {
   return (
     <div role="status" aria-label="Carregando NFT" className="grid gap-6 lg:grid-cols-2 lg:gap-12">

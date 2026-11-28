@@ -1,14 +1,13 @@
 import type { Order, OrderStatus } from '@/contracts/entities'
 import type { KurioEvent } from '@/contracts/events'
 
-/** Teto de ids lembrados por sessão; acima disso o mais antigo sai (FIFO). */
-export const SEEN_IDS_LIMIT = 500
+const SEEN_IDS_LIMIT = 500
 
-export type RejectReason = 'audience' | 'duplicate' | 'stale' | 'terminal'
+type RejectReason = 'audience' | 'duplicate' | 'stale' | 'terminal'
 
-export type AcceptResult = { apply: true } | { apply: false; reason: RejectReason }
+type AcceptResult = { apply: true } | { apply: false; reason: RejectReason }
 
-export interface ResourceRef {
+interface ResourceRef {
   type: KurioEvent['resource']['type']
   id: string
 }

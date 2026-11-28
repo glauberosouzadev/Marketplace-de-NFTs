@@ -6,9 +6,7 @@ import { checkoutHref } from '../presentation'
 
 interface CheckoutCtaProps {
   disabled: boolean
-  /** Id do texto que explica o bloqueio, quando houver. */
   describedBy?: string | undefined
-  /** Motivo textual do bloqueio sem avisos na cotação (carrinho vazio, resumo indisponível). */
   reason?: string | undefined
 }
 

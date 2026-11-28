@@ -9,10 +9,8 @@ import { Skeleton } from '@/ui/skeleton'
 import type { OrderReview as Review } from '../use-order-review'
 import { StaleDiff } from './stale-diff'
 
-/** Altura da linha do item (PNG desktop); o skeleton usa a mesma. */
 const LINE_HEIGHT = 'h-[72px]'
 
-/** FR-55: item esgotado marcado na própria linha, em texto (não só cor). */
 export function SoldOutMark({ line }: { line: Pick<QuoteLine, 'available'> }) {
   if (line.available > 0) return null
   return (
@@ -101,7 +99,6 @@ interface OrderReviewProps {
 
 const keyOf = (ref: { nftId: string; editionId: string }): string => `${ref.nftId}:${ref.editionId}`
 
-/** FR-30: itens, quantidades, cupom e valores exatamente como vêm da `Quote` (RN-04). */
 export function OrderReview({ cart, review, locked, onAccept }: OrderReviewProps) {
   const titleId = useId()
   const { quote, outdated, changes } = review

@@ -10,7 +10,7 @@ const PASSWORD_POLICY_MESSAGE = 'Mínimo de 8 caracteres com letra e número'
 export type ProfileValidation =
   { ok: true; value: UpdateProfileRequest } | { ok: false; fieldErrors: FieldErrors }
 
-export interface ProfileConflict {
+interface ProfileConflict {
   code: Extract<ErrorCode, 'EMAIL_TAKEN' | 'USERNAME_TAKEN'>
   fieldErrors: FieldErrors
 }
@@ -23,8 +23,7 @@ export type ProfileUpdate =
 const primaryWallet = (db: DbState, userId: string) =>
   db.wallets.find((w) => w.userId === userId && w.slot === 'primary')
 
-/** `walletNickname` vem sempre da carteira principal (fonte única, Q-09). */
-export function toProfile(db: DbState, user: MockUser): Profile {
+function toProfile(db: DbState, user: MockUser): Profile {
   const { displayName, username, email, ensName, avatarUrl } = user
   return {
     displayName,
@@ -63,8 +62,7 @@ export function validateProfile(body: Record<string, unknown>): ProfileValidatio
   return Object.keys(fieldErrors).length > 0 ? { ok: false, fieldErrors } : { ok: true, value }
 }
 
-/** Compara só com as outras contas, sem diferenciar maiúsculas. */
-export function findConflict(
+function findConflict(
   users: readonly MockUser[],
   userId: string,
   value: Pick<UpdateProfileRequest, 'email' | 'username'>,
@@ -81,7 +79,6 @@ export function findConflict(
   return { code: emailTaken ? 'EMAIL_TAKEN' : 'USERNAME_TAKEN', fieldErrors }
 }
 
-/** Grava os dados no `User` (versão +1) e o apelido no `Wallet.nickname` do slot `primary`. */
 export function updateProfile(userId: string, value: UpdateProfileRequest): ProfileUpdate {
   return mutateDb((db): ProfileUpdate => {
     const user = db.users.find((u) => u.id === userId)
@@ -117,7 +114,6 @@ const randomSalt = (): string =>
     b.toString(16).padStart(2, '0'),
   ).join('')
 
-/** Troca a senha guardando só hash + salt novos (RN-15). Devolve `fieldErrors` vazio no sucesso. */
 export async function changePassword(
   userId: string,
   currentPassword: string,

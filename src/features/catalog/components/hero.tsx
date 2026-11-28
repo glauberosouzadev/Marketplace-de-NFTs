@@ -5,7 +5,6 @@ interface HeroProps {
   onExplore: () => void
 }
 
-/** Hero estático do desktop. */
 export function Hero({ nft, onExplore }: HeroProps) {
   const image = nft?.images[0]
   return (

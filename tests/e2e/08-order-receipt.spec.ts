@@ -47,7 +47,6 @@ interface PlaceOptions {
   coupon?: string
 }
 
-/** Cria um pedido pendente pelo fluxo real (carrinho, pagamento, confirmar) e devolve o id. */
 async function placeOrder(page: Page, options: PlaceOptions = {}): Promise<string> {
   await login(page)
   await gotoApp(page, NFT)

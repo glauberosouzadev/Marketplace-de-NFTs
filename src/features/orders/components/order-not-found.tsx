@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { Button } from '@/ui/button'
 
-/** Pedido inexistente ou de outro usuário: o mesmo texto, sem indicar qual dos dois (FR-35). */
+/** Pedido inexistente ou de outro usuário: o mesmo texto, sem indicar qual dos dois. */
 export function OrderNotFound() {
   return (
     <div className="flex flex-col items-center gap-6 px-6 py-16 text-center">

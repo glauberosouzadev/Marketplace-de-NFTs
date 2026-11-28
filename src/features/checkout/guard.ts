@@ -9,7 +9,6 @@ export const EMPTY_CART_NOTICE: Notice = {
   text: 'Seu carrinho está vazio. Adicione um NFT para ir ao pagamento.',
 }
 
-/** FR-26: carrinho vazio volta ao carrinho com aviso; o carrinho é sempre lido do servidor. */
 export async function requireCartItems(
   queryClient: Pick<QueryClient, 'fetchQuery'>,
   uid: string,

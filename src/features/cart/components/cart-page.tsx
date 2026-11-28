@@ -46,7 +46,6 @@ function QuoteSummary({ scope, cart }: { scope: Scope; cart: CartResponse }) {
   )
 }
 
-/** Sheet inferior no mobile/tablet (PNG); coluna lateral a partir de lg (SDD-12). */
 function SummaryPanel({ scope, cart }: { scope: Scope; cart: CartResponse | undefined }) {
   const titleId = useId()
   const barRef = useRef<HTMLElement>(null)
@@ -81,7 +80,7 @@ export function CartPage() {
   const { data, isPending, refetch } = useCart(scope)
 
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-4 px-6 xl:px-0 pt-6 lg:py-10">
+    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-4 px-6 pt-6 lg:py-10 xl:px-0">
       <div className="relative flex items-center justify-center lg:justify-start">
         <div className="absolute left-0">
           <BackButton />

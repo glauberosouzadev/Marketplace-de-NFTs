@@ -26,7 +26,6 @@ import { requestFingerprintOf } from './request-fingerprint'
 
 export interface CheckoutSnapshot {
   draft: CheckoutDraft
-  /** Último erro do envio ou da revalidação (422 traz `fieldErrors`). */
   error: ApiError | null
 }
 
@@ -49,7 +48,7 @@ const isDefinitive = (error: ApiError): error is ApiError & { code: DefinitiveOr
   error.kind === 'http' && DEFINITIVE.has(error.code)
 
 /**
- * Fora dos 4xx definitivos do SDD-08 (401, 5xx, rede e também `IDEMPOTENCY_CONFLICT`, sobre o
+ * Fora dos 4xx definitivos (401, 5xx, rede e também `IDEMPOTENCY_CONFLICT`, sobre o
  * qual a spec é silente) o contexto e a chave são preservados.
  */
 function submitFailure(error: unknown): CheckoutEvent {
@@ -94,14 +93,14 @@ export function createCheckoutController(deps: CheckoutDeps) {
       // A conexão recusada pelo servidor deixa de valer: a tela volta a pedir a conexão.
       if (error.code === 'WALLET_DISCONNECTED')
         commit({ ...snapshot.draft, connectionId: undefined })
-      // 409 QUOTE_STALE não traz a nova cotação: refaz POST /quotes para o diff (TSD-13).
+      // 409 QUOTE_STALE não traz a nova cotação: refaz POST /quotes para o diff.
       if (error.code === 'QUOTE_STALE') await deps.revalidateQuote(body.network).catch(() => null)
     } finally {
       sending = false
     }
   }
 
-  /** FR-31: refaz a cotação; fingerprint igual abre a tentativa com chave persistida, senão `stale`. */
+  /** Refaz a cotação; fingerprint igual abre a tentativa com chave persistida, senão `stale`. */
   async function revalidate(): Promise<void> {
     const { draft } = snapshot
     const reviewed = orderRequestOf(draft)
@@ -140,7 +139,6 @@ export function createCheckoutController(deps: CheckoutDeps) {
     review: (quote: QuoteRef): void => dispatch({ type: 'REVIEW', quote }),
     edit: (): void => dispatch({ type: 'EDIT' }),
     confirm,
-    /** Reenvio com a mesma chave (resultado desconhecido ou contexto restaurado). */
     resend: (): Promise<void> =>
       snapshot.draft.status === 'verifying' ? send() : Promise.resolve(),
     retry: (): void => dispatch({ type: 'RETRY' }, null),
@@ -165,7 +163,6 @@ export const controllerForUid = (
   create: (uid: string) => CheckoutController,
 ): ControllerEntry => (entry.uid === uid ? entry : { uid, controller: create(uid) })
 
-/** Contexto do checkout do usuário logado (SDD-07, SDD-08); sem UI. */
 export function useCheckout(uid: string) {
   const client = useQueryClient()
   const observer = useRestObserver()
@@ -185,18 +182,17 @@ export function useCheckout(uid: string) {
     })
   const [entry, setEntry] = useState(() => ({ uid, controller: create(uid) }))
   const current = controllerForUid(entry, uid, create)
-  // Ajuste de estado durante o render (padrão do React para derivar de props).
   if (current !== entry) setEntry(current)
   const { controller } = current
   const snapshot = useSyncExternalStore(controller.subscribe, controller.getSnapshot)
   const { orderId } = snapshot.draft
 
-  // Refresh/relogin durante o envio: reenvia a mesma chave e recupera o mesmo pedido (RN-07).
+  // Refresh/relogin durante o envio: reenvia a mesma chave e recupera o mesmo pedido.
   useEffect(() => {
     void controller.resend()
   }, [controller])
 
-  // FR-34: GET no mount; reconexão e `order.updated` atualizam este cache, sem polling.
+  // GET no mount; reconexão e `order.updated` atualizam este cache, sem polling.
   const order = useQuery({
     ...orderQuery(uid, orderId ?? '', observer),
     enabled: orderId !== undefined,

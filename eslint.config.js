@@ -6,11 +6,11 @@ import tseslint from 'typescript-eslint'
 
 const mocksPattern = {
   group: ['@/mocks', '@/mocks/*', '**/mocks', '**/mocks/**'],
-  message: 'So main.tsx importa @/mocks (TSD-02).',
+  message: 'So main.tsx importa @/mocks (regra de camadas).',
 }
 const bannedClients = ['axios', 'socket.io-client'].map((name) => ({
   name,
-  message: 'Use os hooks de dominio, @/http ou @/realtime (TSD-02).',
+  message: 'Use os hooks de dominio, @/http ou @/realtime (regra de camadas).',
 }))
 
 export default tseslint.config(
@@ -63,7 +63,7 @@ export default tseslint.config(
           patterns: [
             {
               group: ['@/*', '!@/contracts', '!@/contracts/*', '!@/mocks', '!@/mocks/*'],
-              message: '@/mocks importa apenas @/contracts (TSD-02).',
+              message: '@/mocks importa apenas @/contracts (regra de camadas).',
             },
           ],
         },

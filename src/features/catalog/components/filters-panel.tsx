@@ -48,7 +48,9 @@ export function FiltersPanel({
   priceApplyButton = true,
 }: FiltersPanelProps) {
   const uid = useId()
-  const { data, isPending, isError, isPlaceholderData, refetch } = useFacets(facetsParams(context, values))
+  const { data, isPending, isError, isPlaceholderData, refetch } = useFacets(
+    facetsParams(context, values),
+  )
 
   if (isPending) return <FiltersSkeleton />
   if (isError || !data) {

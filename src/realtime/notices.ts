@@ -1,4 +1,4 @@
-export type NoticePoliteness = 'polite' | 'assertive'
+type NoticePoliteness = 'polite' | 'assertive'
 
 export interface Notice {
   id: string
@@ -38,7 +38,6 @@ function emit(): void {
 }
 
 export const noticeBus = {
-  /** Publica um aviso; mesmo `id` já exibido é ignorado. */
   publish(notice: Notice): void {
     if (notices.some((n) => n.id === notice.id)) return
     notices = [...notices, notice]

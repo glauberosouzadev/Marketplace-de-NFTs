@@ -7,7 +7,6 @@ const ANA = { email: 'ana@kurio.test', password: 'Kurio@2026' }
 export const connectionStatus = (page: Page) =>
   page.getByRole('status').filter({ hasText: 'Conexão:' })
 
-/** Ana logada, `nft-001` no carrinho e carteira conectada em `/pagamento`. */
 export async function readyToConfirm(page: Page, scenario?: string): Promise<void> {
   await gotoApp(page, '/login')
   await page.getByPlaceholder('contato@email.com').fill(ANA.email)
@@ -27,7 +26,6 @@ export async function readyToConfirm(page: Page, scenario?: string): Promise<voi
   await expect(connectionStatus(page)).toContainText('Conectada', { timeout: 15_000 })
 }
 
-/** Registra a `Idempotency-Key` de cada `POST /orders` que sai do navegador. */
 export async function recordOrderKeys(page: Page): Promise<() => Promise<string[]>> {
   await page.evaluate(() => {
     const keys: string[] = []
@@ -65,7 +63,6 @@ export const connectedWalletId = (page: Page) =>
     return list.find((c) => c.status === 'connected')?.id ?? ''
   })
 
-/** Pedidos gravados no banco simulado (fonte da verdade, não o cache do Query). */
 export const listOrders = (page: Page) =>
   page.evaluate(() => (window.__kurioMock?.listOrders() ?? []) as Order[])
 
@@ -76,7 +73,6 @@ export interface CartItemRef {
   unitPrice: string
 }
 
-/** Primeiro item do carrinho no banco simulado. */
 export async function firstCartItem(page: Page): Promise<CartItemRef> {
   return page.evaluate(() => {
     const item = window.__kurioMock?.listCarts().flatMap((c) => c.items)[0]

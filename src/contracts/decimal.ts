@@ -1,8 +1,4 @@
-/**
- * Decimal de ETH com escala fixa de 18 casas sobre BigInt (ADR 0007).
- * Valores trafegam como string decimal; `Decimal` é a forma interna escalada.
- * Nenhum `number` é usado em valor ETH.
- */
+/** Decimal de ETH com 18 casas sobre BigInt; nunca `number` em valor ETH. */
 export type Decimal = bigint
 
 const SCALE = 18
@@ -47,7 +43,6 @@ function toBigIntInteger(n: number | bigint, label: string): bigint {
   return BigInt(n)
 }
 
-/** Multiplica por uma quantidade inteira não negativa. */
 export function mulInt(value: Decimal, quantity: number | bigint): Decimal {
   const q = toBigIntInteger(quantity, 'Quantidade')
   if (q < 0n) throw new DecimalError('Quantidade não pode ser negativa')

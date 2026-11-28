@@ -12,7 +12,6 @@ interface ReceiptDialogProps {
   background: ReactNode
 }
 
-/** FR-38: modal com foco preso, fechamento por × e Esc e foco devolvido a quem o abriu. */
 export function ReceiptDialog({ uid, orderId, background }: ReceiptDialogProps) {
   const navigate = useNavigate()
   const router = useRouter()
@@ -21,7 +20,13 @@ export function ReceiptDialog({ uid, orderId, background }: ReceiptDialogProps) 
   return (
     <>
       {background}
-      <Dialog open onOpenChange={(open) => !open && void keepScroll(router, () => navigate({ to: '/', replace: true, resetScroll: false }))}>
+      <Dialog
+        open
+        onOpenChange={(open) =>
+          !open &&
+          void keepScroll(router, () => navigate({ to: '/', replace: true, resetScroll: false }))
+        }
+      >
         <DialogContent
           aria-describedby={undefined}
           onCloseAutoFocus={returnFocus}

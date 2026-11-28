@@ -1,6 +1,6 @@
 import type { MockControl } from '../control'
 
-// Decisão do usuário (ADR 0009): em produção o painel só monta com `?panel=1`.
+// Ferramenta de demonstração: em produção o painel só monta com `?panel=1`.
 export function isPanelEnabled(search: string, isDev: boolean = import.meta.env.DEV): boolean {
   const panel = new URLSearchParams(search).get('panel')
   if (panel === '0') return false

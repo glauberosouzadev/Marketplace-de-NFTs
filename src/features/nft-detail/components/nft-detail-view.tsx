@@ -24,7 +24,7 @@ export function NftDetailView({ nftId, editionId, onEditionChange }: NftDetailVi
   )
 
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-4 px-6 xl:px-0 py-6 lg:py-10">
+    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-4 px-6 py-6 lg:py-10 xl:px-0">
       <BackButton />
       {isPending ? (
         <NftDetailSkeleton />

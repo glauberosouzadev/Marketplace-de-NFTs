@@ -107,7 +107,6 @@ function applyOrder(
   if (notice) notices.publish({ id: event.id, ...notice })
 }
 
-/** Aplica no cache um evento já aceito pelo reconciliador (SDD-09 passos 3 e 4). */
 export function applyEvent(event: KurioEvent, deps: ApplyEventDeps): void {
   if (event.type === 'nft.updated') applyNft(event, deps)
   else applyOrder(event, deps)

@@ -32,7 +32,6 @@ const ITEMS: readonly MenuItem[] = [
   { label: 'Suporte', icon: TriangleAlert },
 ]
 
-/** Menu lateral do perfil: páginas existentes são links; os demais itens são inertes (Q-08). */
 export function ProfileMenu() {
   const logout = useLogout()
   const navigate = useNavigate()

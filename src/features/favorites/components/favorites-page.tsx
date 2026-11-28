@@ -9,7 +9,7 @@ export function FavoritesPage({ uid }: { uid: string }) {
   const { data, isPending, isError, refetch } = useFavorites(uid)
 
   return (
-    <main className="mx-auto w-full max-w-[1200px] flex-1 px-6 xl:px-0 pt-6 pb-[120px] lg:pb-12">
+    <main className="mx-auto w-full max-w-[1200px] flex-1 px-6 pt-6 pb-[120px] lg:pb-12 xl:px-0">
       <h1 className="mb-6 text-2xl font-bold">Favoritos</h1>
       {isPending ? (
         <FavoritesSkeleton />

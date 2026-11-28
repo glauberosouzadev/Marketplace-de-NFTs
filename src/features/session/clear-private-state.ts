@@ -25,11 +25,7 @@ export const SESSION_EXPIRED_NOTICE_ID = 'session-expired'
 
 export const expiredLoginHref = (currentHref: string): string => loginHref(currentHref, 'expired')
 
-/**
- * Rotina única de encerramento (SDD-07, RN-13), na ordem fixa: socket → cache → armazenamento
- * → dedupe de eventos → navegação. Uma execução em andamento é reaproveitada por chamadas
- * simultâneas.
- */
+/** Encerramento único, em ordem fixa: socket, cache, armazenamento, dedupe, navegação; chamadas simultâneas reaproveitam a execução. */
 export function createSessionTeardown(deps: PrivateStateDeps): SessionTeardown {
   let running: Promise<void> | null = null
 
@@ -56,7 +52,7 @@ export function createSessionTeardown(deps: PrivateStateDeps): SessionTeardown {
       deps.dismissNotice(SESSION_EXPIRED_NOTICE_ID)
       return once(() => teardown(() => deps.clearUserStorage(uid), '/'))
     },
-    // Na expiração o rascunho `kurio:u:<uid>:*` fica para o relogin (Q-26); só a sessão sai.
+    // Na expiração o rascunho `kurio:u:<uid>:*` fica para o relogin; só a sessão sai.
     expireSession: (currentHref) => {
       deps.clearSession()
       return once(async () => {

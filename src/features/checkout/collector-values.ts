@@ -63,8 +63,7 @@ export function toCollector(
   }
 }
 
-/** Campos da carteira, travados até "Usar outra carteira?". */
-export const WALLET_BOUND_FIELDS: ReadonlySet<keyof WalletFormValues> = new Set([
+const WALLET_BOUND_FIELDS: ReadonlySet<keyof WalletFormValues> = new Set([
   'nickname',
   'network',
   'address',
