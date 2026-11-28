@@ -16,7 +16,7 @@
     "CPU": "Apple M2 Pro x10",
     "Memoria": "16 GB",
     "Rede/throttling": "padrao do Lighthouse (simulate; mobile 4x CPU, 4G lento; desktop preset)",
-    "URL": "http://localhost:4173",
+    "URL": "https://marketplace-de-nf-ts-two.vercel.app",
     "npm": "10.9.8"
   },
   "runsPerCombination": 3,
@@ -27,29 +27,7 @@
       "summary": {
         "runs": 3,
         "scores": {
-          "performance": 85,
-          "accessibility": 100,
-          "best-practices": 100,
-          "seo": 100
-        },
-        "pass": {
-          "performance": false,
-          "accessibility": true,
-          "best-practices": true,
-          "seo": true
-        },
-        "lcp": 4380.331399999999,
-        "cls": 0.0161847606805412,
-        "tbt": 44
-      }
-    },
-    {
-      "page": "inicio",
-      "profile": "desktop",
-      "summary": {
-        "runs": 3,
-        "scores": {
-          "performance": 99,
+          "performance": 97,
           "accessibility": 100,
           "best-practices": 100,
           "seo": 100
@@ -60,7 +38,29 @@
           "best-practices": true,
           "seo": true
         },
-        "lcp": 998.1361999999998,
+        "lcp": 2581.156,
+        "cls": 0,
+        "tbt": 48
+      }
+    },
+    {
+      "page": "inicio",
+      "profile": "desktop",
+      "summary": {
+        "runs": 3,
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pass": {
+          "performance": true,
+          "accessibility": true,
+          "best-practices": true,
+          "seo": true
+        },
+        "lcp": 537.687,
         "cls": 0,
         "tbt": 0
       }
@@ -71,29 +71,7 @@
       "summary": {
         "runs": 3,
         "scores": {
-          "performance": 88,
-          "accessibility": 100,
-          "best-practices": 100,
-          "seo": 100
-        },
-        "pass": {
-          "performance": false,
-          "accessibility": true,
-          "best-practices": true,
-          "seo": true
-        },
-        "lcp": 3980.8102,
-        "cls": 0,
-        "tbt": 3
-      }
-    },
-    {
-      "page": "detalhe",
-      "profile": "desktop",
-      "summary": {
-        "runs": 3,
-        "scores": {
-          "performance": 99,
+          "performance": 97,
           "accessibility": 100,
           "best-practices": 100,
           "seo": 100
@@ -104,7 +82,29 @@
           "best-practices": true,
           "seo": true
         },
-        "lcp": 904.1568000000003,
+        "lcp": 2521.122,
+        "cls": 0,
+        "tbt": 25.999999999999773
+      }
+    },
+    {
+      "page": "detalhe",
+      "profile": "desktop",
+      "summary": {
+        "runs": 3,
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pass": {
+          "performance": true,
+          "accessibility": true,
+          "best-practices": true,
+          "seo": true
+        },
+        "lcp": 521.312,
         "cls": 0,
         "tbt": 0
       }

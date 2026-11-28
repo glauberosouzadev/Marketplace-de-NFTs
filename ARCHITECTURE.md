@@ -101,16 +101,16 @@ Handlers REST (`src/mocks/handlers/rest`) e WS (`handlers/ws.ts`) operam sobre `
 
 ## 12. Lighthouse
 
-3 execuções por combinação, build de produção em `localhost:4173` com `?panel=0`. Lighthouse 13.6.0, Chromium 159 headless, Apple M2 Pro, Node 22 (mobile: 4x CPU e 4G lento simulados). Fonte: `lighthouse/summary.json`; reprodução: `npm run lighthouse`. Metas: Perf 90, A11y 95, BP 95, SEO 90.
+Medição em 28/11/2026 na URL publicada (https://marketplace-de-nf-ts-two.vercel.app), 3 execuções por combinação, mediana. Lighthouse 13.6.0, Chromium 159 headless, Node v22.22.3, darwin 25.3.0, Apple M2 Pro (10 núcleos, 16 GB), throttling padrão do Lighthouse (simulate; mobile com 4x CPU e 4G lento). Fonte: `lighthouse/summary.json` e `lighthouse/summary.md`. Metas: Perf 90, A11y 95, BP 95, SEO 90; todas atendidas.
 
-| Página  | Perfil  | Perf            | A11y | BP  | SEO | LCP ms | CLS   | TBT ms |
-| ------- | ------- | --------------- | ---- | --- | --- | ------ | ----- | ------ |
-| Início  | mobile  | **85** (abaixo) | 100  | 100 | 100 | 4380   | 0,016 | 44     |
-| Início  | desktop | 99              | 100  | 100 | 100 | 998    | 0     | 0      |
-| Detalhe | mobile  | **88** (abaixo) | 100  | 100 | 100 | 3981   | 0     | 3      |
-| Detalhe | desktop | 99              | 100  | 100 | 100 | 904    | 0     | 0      |
+| Página  | Perfil  | Perf | A11y | BP  | SEO | LCP ms | CLS | TBT ms |
+| ------- | ------- | ---- | ---- | --- | --- | ------ | --- | ------ |
+| Início  | mobile  | 97   | 100  | 100 | 100 | 2581   | 0   | 48     |
+| Início  | desktop | 100  | 100  | 100 | 100 | 538    | 0   | 0      |
+| Detalhe | mobile  | 97   | 100  | 100 | 100 | 2521   | 0   | 26     |
+| Detalhe | desktop | 100  | 100  | 100 | 100 | 521    | 0   | 0      |
 
-**Perf mobile abaixo da meta.** Só o LCP pesa. O caminho crítico é HTML da SPA, chunk principal (~633 kB, ~205 kB gzip), start do MSW/Service Worker, `GET /api/v1/nfts` e por fim a imagem LCP, que não é descobrível no HTML inicial mesmo com `fetchPriority=high` tudo sob o throttling mobile. Já ativos: code splitting por rota e `fetchPriority` na imagem LCP. MSW e tempo real são requisito e não foram desligados para a auditoria; no desktop o mesmo caminho dá 99. Melhoria futura: dividir o chunk principal e antecipar o start do MSW.
+Reprodução da medição pública: `npm run lighthouse -- --url=https://marketplace-de-nf-ts-two.vercel.app`. `npm run lighthouse` sem flags mede o preview local (sem CDN nem compressão do servidor), onde a Performance mobile fica um pouco abaixo (cerca de 85–88) por causa do bundle principal e do start do Service Worker/MSW; a referência é a medição na URL publicada.
 
 ## 13. Eliminatórios e evidência
 

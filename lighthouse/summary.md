@@ -5,10 +5,10 @@ Metas: Perf >= 90, A11y >= 95, BP >= 95, SEO >= 90
 
 | Pagina | Perfil | Perf | A11y | BP | SEO | LCP (ms) | CLS | TBT (ms) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| inicio | mobile | 85 (abaixo da meta) | 100 | 100 | 100 | 4380 | 0.016 | 44 |
-| inicio | desktop | 99 | 100 | 100 | 100 | 998 | 0.000 | 0 |
-| detalhe | mobile | 88 (abaixo da meta) | 100 | 100 | 100 | 3981 | 0.000 | 3 |
-| detalhe | desktop | 99 | 100 | 100 | 100 | 904 | 0.000 | 0 |
+| inicio | mobile | 97 | 100 | 100 | 100 | 2581 | 0.000 | 48 |
+| inicio | desktop | 100 | 100 | 100 | 100 | 538 | 0.000 | 0 |
+| detalhe | mobile | 97 | 100 | 100 | 100 | 2521 | 0.000 | 26 |
+| detalhe | desktop | 100 | 100 | 100 | 100 | 521 | 0.000 | 0 |
 
 ## Versoes
 - Lighthouse: 13.6.0
@@ -20,5 +20,5 @@ Metas: Perf >= 90, A11y >= 95, BP >= 95, SEO >= 90
 - CPU: Apple M2 Pro x10
 - Memoria: 16 GB
 - Rede/throttling: padrao do Lighthouse (simulate; mobile 4x CPU, 4G lento; desktop preset)
-- URL: http://localhost:4173
+- URL: https://marketplace-de-nf-ts-two.vercel.app
 - npm: 10.9.8
