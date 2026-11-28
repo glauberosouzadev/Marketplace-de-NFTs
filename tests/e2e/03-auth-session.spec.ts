@@ -16,8 +16,6 @@ const BRUNO = {
 const NFT_A = '/nft/nft-001' // Emerald Ape
 const EXPIRED_TEXT = 'Sua sessão expirou. Entre novamente para continuar.'
 const EXPIRED_SOURCE = EXPIRED_TEXT.replace(/\./g, '\\.')
-const LOGOUT_GAP =
-  'Lacuna FR-43: o mobile não tem "Sair" (menu do usuário só no cabeçalho desktop; "Perfil" da tab bar é inerte).'
 
 const cartLink = (page: Page) =>
   page.getByRole('link', { name: 'Carrinho' }).filter({ visible: true })
@@ -145,7 +143,23 @@ const userKeys = (page: Page, uid: string) =>
     `kurio:u:${uid}:`,
   )
 
-async function signOut(page: Page, user: typeof ANA): Promise<void> {
+// A página de detalhe no mobile não tem link de carrinho (sem tab bar): vai pela URL.
+async function goToCart(page: Page, isMobile: boolean): Promise<void> {
+  if (isMobile) await gotoApp(page, '/carrinho')
+  else await cartLink(page).click()
+}
+
+async function signOut(page: Page, user: typeof ANA, isMobile: boolean): Promise<void> {
+  if (isMobile) {
+    // Mobile: tab "Perfil" (só nas páginas com tab bar, ex.: Início) → /perfil → botão "Sair".
+    await gotoApp(page, '/')
+    await page.getByRole('link', { name: 'Perfil' }).filter({ visible: true }).click()
+    await expect(page).toHaveURL(/\/perfil/)
+    await page.getByRole('button', { name: 'Sair' }).click()
+    await expect(page).not.toHaveURL(/\/perfil/)
+    await expect(page).toHaveURL(/\/(\?panel=0)?$/)
+    return
+  }
   await accountMenu(page, user.name).click()
   await page.getByRole('menuitem', { name: 'Sair' }).click()
   await expect(page).toHaveURL(/\/\?panel=0$|\/$/)
@@ -308,14 +322,13 @@ test.describe('@main E2E-03 cadastro, login, expiração e troca de usuário', (
   })
 
   test('logout volta a / e o botão voltar não reexibe dado privado', async ({ page, isMobile }) => {
-    test.skip(isMobile, LOGOUT_GAP)
     await login(page, ANA)
     await addToCart(page, NFT_A, 1)
-    await cartLink(page).click()
+    await goToCart(page, isMobile)
     await expect(row(page, 'Emerald Ape')).toBeVisible()
     await writeCheckoutDraft(page, ANA.uid)
 
-    await signOut(page, ANA)
+    await signOut(page, ANA, isMobile)
     expect(await storedUid(page)).toBeNull()
     expect(await userKeys(page, ANA.uid)).toEqual([])
     await expect(badge(page)).toHaveCount(0)
@@ -324,10 +337,10 @@ test.describe('@main E2E-03 cadastro, login, expiração e troca de usuário', (
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(anyAccountMenu(page)).toHaveCount(0)
     await expect(page.getByText(ANA.name)).toHaveCount(0)
-    await expect(page.getByRole('link', { name: 'Entrar' })).toBeVisible()
+    if (!isMobile) await expect(page.getByRole('link', { name: 'Entrar' })).toBeVisible()
     await expect(badge(page)).toHaveCount(0)
 
-    await cartLink(page).click()
+    await goToCart(page, isMobile)
     await expect(page.getByRole('heading', { name: 'Seu carrinho está vazio' })).toBeVisible()
     await expect(row(page, 'Emerald Ape')).toHaveCount(0)
   })
@@ -336,35 +349,86 @@ test.describe('@main E2E-03 cadastro, login, expiração e troca de usuário', (
     page,
     isMobile,
   }) => {
-    test.skip(isMobile, LOGOUT_GAP)
     await login(page, ANA)
     await addToCart(page, NFT_A, 2)
     await gotoApp(page, '/')
-    await expect(accountMenu(page, ANA.name)).toBeVisible()
+    if (!isMobile) await expect(accountMenu(page, ANA.name)).toBeVisible()
     await expect(badge(page)).toHaveText('2')
     await writeCheckoutDraft(page, ANA.uid)
 
-    await signOut(page, ANA)
+    await signOut(page, ANA, isMobile)
     expect(await userKeys(page, ANA.uid)).toEqual([])
     // Reescrito como se tivesse sobrado de A: o login de B precisa descartá-lo.
     await writeCheckoutDraft(page, ANA.uid)
-    await loginFromHeader(page, BRUNO)
+    if (isMobile) {
+      // Cabeçalho mobile não tem "Entrar": vai à rota de login pelo histórico da SPA.
+      await page.getByRole('link', { name: 'Perfil' }).filter({ visible: true }).click()
+      await expect(page).toHaveURL(/\/login/)
+      await fillLogin(page, BRUNO.email, BRUNO.password)
+      await expect(page).not.toHaveURL(/\/login/)
+    } else {
+      await loginFromHeader(page, BRUNO)
+    }
 
-    await expect(accountMenu(page, BRUNO.name)).toBeVisible()
+    if (!isMobile) await expect(accountMenu(page, BRUNO.name)).toBeVisible()
     await expect(page.getByText(ANA.name)).toHaveCount(0)
     await expect(badge(page)).toHaveCount(0)
     expect(await storedUid(page)).toBe(BRUNO.uid)
     expect(await userKeys(page, ANA.uid)).toEqual([])
 
-    await accountMenu(page, BRUNO.name).click()
-    await expect(page.getByRole('menu').getByText(BRUNO.email)).toBeVisible()
-    await expect(page.getByText(ANA.email)).toHaveCount(0)
-    await page.keyboard.press('Escape')
+    if (!isMobile) {
+      await accountMenu(page, BRUNO.name).click()
+      await expect(page.getByRole('menu').getByText(BRUNO.email)).toBeVisible()
+      await expect(page.getByText(ANA.email)).toHaveCount(0)
+      await page.keyboard.press('Escape')
+    }
 
-    await cartLink(page).click()
+    await goToCart(page, isMobile)
     await expect(page.getByRole('heading', { name: 'Seu carrinho está vazio' })).toBeVisible()
     await expect(row(page, 'Emerald Ape')).toHaveCount(0)
     expect(await cartOf(page, BRUNO.uid)).toEqual([])
     expect(await cartOf(page, ANA.uid)).toEqual([['nft-001-ed-1', 2]])
+  })
+})
+
+test.describe('@main fechar o modal de acesso e destino do redirect', () => {
+  test.skip(({ isMobile }) => isMobile, 'cobertura desktop')
+
+  const closers: Record<string, (page: Page) => Promise<void>> = {
+    '×': (page) => page.getByRole('button', { name: 'Fechar' }).click(),
+    Esc: (page) => page.keyboard.press('Escape'),
+    'clique no overlay': (page) => page.mouse.click(5, 5),
+  }
+  const cases = [
+    ['/login?redirect=%2Ffavoritos', 'Entrar'],
+    ['/cadastro?redirect=%2Fperfil', 'Criar conta'],
+  ] as const
+
+  for (const [path] of cases) {
+    for (const [how, close] of Object.entries(closers)) {
+      test(`${path} sem sessão fecha por ${how} e termina em / sem redirect`, async ({ page }) => {
+        await gotoApp(page, path)
+        await expect(page.getByRole('dialog')).toBeVisible()
+
+        await close(page)
+
+        await expect(page.getByRole('dialog')).toHaveCount(0)
+        await expect.poll(() => new URL(page.url()).pathname).toBe('/')
+        expect(page.url()).not.toContain('redirect')
+      })
+    }
+  }
+
+  test('login com sucesso e redirect=/favoritos vai a /favoritos', async ({ page }) => {
+    await gotoApp(page, '/login?redirect=%2Ffavoritos')
+    await fillLogin(page, ANA.email, ANA.password)
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/favoritos')
+  })
+
+  test('login sem redirect vai a /', async ({ page }) => {
+    await gotoApp(page, '/login')
+    await fillLogin(page, ANA.email, ANA.password)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/')
   })
 })

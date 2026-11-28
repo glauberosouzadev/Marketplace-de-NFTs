@@ -69,7 +69,7 @@ export function ProfileMenu() {
         type="button"
         onClick={signOut}
         disabled={logout.isPending}
-        className={cn(ITEM_CLASS, 'border-border border-t font-bold')}
+        className={cn(ITEM_CLASS, 'border-border min-h-11 border-t font-bold')}
       >
         <LogOut aria-hidden className="size-4" />
         Sair

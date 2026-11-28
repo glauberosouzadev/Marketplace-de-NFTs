@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
-import { useNavigate } from '@tanstack/react-router'
-import { toListQuery, type CatalogSearch } from '@/contracts'
+import { useRestoreScroll } from '@/lib/keep-scroll'
+import { useNavigate, useRouterState } from '@tanstack/react-router'
+import { toListQuery } from '@/contracts'
 import { TabBar } from '@/ui/shell/tab-bar'
 import { CatalogEmpty } from './components/catalog-empty'
 import { CatalogError } from './components/catalog-error'
@@ -14,24 +15,16 @@ import { NftGrid } from './components/nft-grid'
 import { Pagination } from './components/pagination'
 import { SearchField } from './components/search-field'
 import { SortSelect } from './components/sort-select'
+import { CLEARED, hasActiveFilters } from './cleared-filters'
 import { clampPage, shouldShowEmpty } from './pagination'
 import { shouldPrioritizeGrid } from './image-priority'
 import { useFeatured, useNfts } from './queries'
+import { CATALOG_ANCHOR } from './catalog-anchor'
 import { useCatalogSearch } from './use-catalog-search'
-
-const CLEARED: Partial<CatalogSearch> = {
-  q: '',
-  collection: [],
-  network: [],
-  priceMin: undefined,
-  priceMax: undefined,
-  tab: 'all',
-  sort: 'recent',
-  page: 1,
-}
 
 export function CatalogPage() {
   const navigate = useNavigate()
+  useRestoreScroll()
   const { search, update } = useCatalogSearch()
   const { data, isPending, isError, isFetching, refetch } = useNfts(toListQuery(search))
 
@@ -41,7 +34,12 @@ export function CatalogPage() {
   const corrected = data ? clampPage(search.page, data.totalPages) : null
   useEffect(() => {
     if (corrected !== null)
-      void navigate({ to: '/', search: (prev) => ({ ...prev, page: corrected }), replace: true })
+      void navigate({
+        to: '/',
+        search: (prev) => ({ ...prev, page: corrected }),
+        replace: true,
+        resetScroll: false,
+      })
   }, [corrected, navigate])
 
   const topRef = useRef<HTMLElement>(null)
@@ -49,14 +47,19 @@ export function CatalogPage() {
     topRef.current?.focus({ preventScroll: true })
     topRef.current?.scrollIntoView({ block: 'start' })
   }
+  // "Mercado" chega por /#catalogo: o router rola até a seção; aqui só move o foco.
+  const hash = useRouterState({ select: (state) => state.location.hash })
+  useEffect(() => {
+    if (hash === CATALOG_ANCHOR) topRef.current?.focus({ preventScroll: true })
+  }, [hash])
   const goToPage = (page: number) => {
-    void navigate({ to: '/', search: (prev) => ({ ...prev, page }) })
+    void navigate({ to: '/', search: (prev) => ({ ...prev, page }), resetScroll: false })
     focusCatalog()
   }
   const clearFilters = () => update(CLEARED)
 
   return (
-    <main className="mx-auto w-full max-w-[1200px] flex-1 px-6 pt-6 pb-[120px] lg:pb-12">
+    <main className="mx-auto w-full max-w-[1200px] flex-1 px-6 pt-6 pb-[120px] lg:pb-12 xl:px-0">
       <div className="mb-6 flex items-center gap-3 lg:hidden">
         <SearchField placeholder="Explorar coleções" className="flex-1" />
         <FiltersDrawer />
@@ -70,6 +73,7 @@ export function CatalogPage() {
             <SortSelect />
           </div>
           <section
+            id={CATALOG_ANCHOR}
             ref={topRef}
             tabIndex={-1}
             aria-label="Catálogo de NFTs"
@@ -81,7 +85,7 @@ export function CatalogPage() {
             ) : isError && !data ? (
               <CatalogError onRetry={() => void refetch()} />
             ) : data && shouldShowEmpty(data.items.length, corrected) ? (
-              <CatalogEmpty onClear={clearFilters} />
+              <CatalogEmpty onClear={hasActiveFilters(search) ? clearFilters : undefined} />
             ) : data ? (
               <>
                 {isError && <CatalogError compact onRetry={() => void refetch()} />}

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate, useRouter } from '@tanstack/react-router'
+import { keepScroll } from '@/lib/keep-scroll'
 import { useFocusReturn } from '@/lib/use-focus-return'
 import { Dialog, DialogContent, DialogTitle } from '@/ui/dialog'
 import { ReceiptView } from './receipt-view'
@@ -14,12 +15,13 @@ interface ReceiptDialogProps {
 /** FR-38: modal com foco preso, fechamento por × e Esc e foco devolvido a quem o abriu. */
 export function ReceiptDialog({ uid, orderId, background }: ReceiptDialogProps) {
   const navigate = useNavigate()
+  const router = useRouter()
   const returnFocus = useFocusReturn()
 
   return (
     <>
       {background}
-      <Dialog open onOpenChange={(open) => !open && void navigate({ to: '/', replace: true })}>
+      <Dialog open onOpenChange={(open) => !open && void keepScroll(router, () => navigate({ to: '/', replace: true, resetScroll: false }))}>
         <DialogContent
           aria-describedby={undefined}
           onCloseAutoFocus={returnFocus}

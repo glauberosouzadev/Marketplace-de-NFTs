@@ -1,12 +1,14 @@
-import { useEffect, useId, useSyncExternalStore, type ReactNode } from 'react'
-import { Link, useNavigate, useSearch } from '@tanstack/react-router'
+import { useEffect, useId, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react'
+import { Link, useNavigate, useRouter, useSearch } from '@tanstack/react-router'
 import { authSearchSchema, type AuthSearch } from '@/contracts'
 import { cn } from '@/lib/cn'
+import { keepScroll } from '@/lib/keep-scroll'
 import { useFocusReturn } from '@/lib/use-focus-return'
 import { useMediaQuery } from '@/lib/use-media-query'
 import { noticeBus } from '@/realtime/notices'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/ui/dialog'
 import { SESSION_EXPIRED_NOTICE_ID } from '../clear-private-state'
+import { CLOSE_DESTINATION } from './close-destination'
 import { AuthFormLogin } from './auth-form-login'
 import { AuthFormRegister } from './auth-form-register'
 import { SocialButtons, UnavailableNoticeProvider } from './social-buttons'
@@ -59,6 +61,7 @@ interface AuthShellProps {
 export function AuthShell({ mode, background }: AuthShellProps) {
   const search = authSearchSchema.parse(useSearch({ strict: false }))
   const navigate = useNavigate()
+  const router = useRouter()
   const returnFocus = useFocusReturn()
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const copy = COPY[mode]
@@ -67,7 +70,12 @@ export function AuthShell({ mode, background }: AuthShellProps) {
   const expired = mode === 'login' && search.reason === 'expired'
   useDismissNoticeWhile(SESSION_EXPIRED_NOTICE_ID, isDesktop && expired)
 
-  const goBack = () => void navigate({ href: search.redirect })
+  const leaveTo = (href: string) => {
+    const go = () => navigate({ href, resetScroll: !isDesktop })
+    void (isDesktop ? keepScroll(router, go) : go())
+  }
+  const goBack = () => leaveTo(search.redirect)
+  const dismiss = () => leaveTo(CLOSE_DESTINATION)
   const form =
     mode === 'login' ? (
       <AuthFormLogin expiredId={expired ? expiredId : undefined} onSuccess={goBack} />
@@ -82,16 +90,16 @@ export function AuthShell({ mode, background }: AuthShellProps) {
     return (
       <main className="bg-background fixed inset-0 z-50 overflow-y-auto">
         <UnavailableNoticeProvider>
-          <div className="mx-auto flex min-h-full w-full max-w-[414px] flex-col px-7 pt-28 pb-10">
+          <div className="mx-auto flex min-h-full w-full max-w-[414px] flex-col px-7 pt-[132px] pb-10">
             <p
               aria-hidden
               className="text-center text-[32px] leading-none font-bold tracking-[0.2em]"
             >
               KURIO
             </p>
-            <h1 className="mt-[70px] mb-6 text-center text-lg font-bold">{copy.pageTitle}</h1>
+            <h1 className="mt-[86px] mb-8 text-center text-lg font-bold">{copy.pageTitle}</h1>
             {form}
-            <div className="mt-8">
+            <div className="mt-12">
               <SocialButtons />
             </div>
             <Link
@@ -109,7 +117,7 @@ export function AuthShell({ mode, background }: AuthShellProps) {
   return (
     <>
       {background}
-      <Dialog open onOpenChange={(open) => !open && goBack()}>
+      <Dialog open onOpenChange={(open) => !open && dismiss()}>
         <DialogContent
           aria-describedby={expired ? expiredId : undefined}
           onCloseAutoFocus={returnFocus}
@@ -153,11 +161,21 @@ interface TabLinkProps {
 }
 
 function TabLink({ to, active, search, children }: TabLinkProps) {
+  const navigate = useNavigate()
+  const router = useRouter()
+  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0) return
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    void keepScroll(router, () => navigate({ to, search, replace: true, resetScroll: false }))
+  }
   return (
     <Link
+      onClick={onClick}
       to={to}
       search={search}
       replace
+      resetScroll={false}
       aria-current={active ? 'page' : undefined}
       className={cn(
         'focus-visible:ring-ring rounded-sm font-bold outline-none focus-visible:ring-2',

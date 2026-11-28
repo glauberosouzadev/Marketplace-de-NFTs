@@ -8,9 +8,12 @@ import { getSession as readStoredSession } from '@/lib/storage'
 export const sessionQuery = () =>
   queryOptions({
     queryKey: queryKeys.session(),
-    queryFn: async ({ signal }): Promise<User | null> => {
+    // Sem `signal` de propósito: o guard das rotas (`ensureQueryData` no beforeLoad) roda antes de
+    // haver observer; ao montar e desmontar o primeiro (StrictMode no dev), o React Query cancelaria
+    // a requisição e o guard falharia com CancelledError.
+    queryFn: async (): Promise<User | null> => {
       if (!readStoredSession()) return null
-      const { user } = await fetchSession(signal)
+      const { user } = await fetchSession()
       return user
     },
     staleTime: Infinity,

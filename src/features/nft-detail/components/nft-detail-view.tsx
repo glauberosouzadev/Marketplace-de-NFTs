@@ -1,3 +1,4 @@
+import { usePageMeta } from '@/lib/use-page-meta'
 import { isApiError } from '@/http/normalize-error'
 import { BackButton } from '@/ui/shell/back-button'
 import { useNft } from '../queries'
@@ -17,9 +18,13 @@ interface NftDetailViewProps {
 
 export function NftDetailView({ nftId, editionId, onEditionChange }: NftDetailViewProps) {
   const { data, error, isPending, refetch } = useNft(nftId)
+  usePageMeta(
+    data?.name ?? 'NFT',
+    data?.description ?? 'Detalhes do NFT, edições disponíveis e compra no Kurio.',
+  )
 
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-4 px-6 py-6 lg:py-10">
+    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-4 px-6 xl:px-0 py-6 lg:py-10">
       <BackButton />
       {isPending ? (
         <NftDetailSkeleton />

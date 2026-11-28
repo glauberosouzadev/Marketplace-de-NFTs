@@ -1,3 +1,4 @@
+import { keepPreviousData } from '@tanstack/react-query'
 import { describe, expect, it } from 'vitest'
 import { nftQuery } from '@/features/nft-detail/queries'
 import { shouldRetry } from '@/app/query-client'
@@ -12,6 +13,7 @@ describe('opções das queries (SDD-06)', () => {
 
   it('facetas, destaques: 60 s; detalhe: 30 s', () => {
     expect(facetsQuery({} as never).staleTime).toBe(60_000)
+    expect(facetsQuery({} as never).placeholderData).toBe(keepPreviousData)
     expect(featuredQuery().staleTime).toBe(60_000)
     expect(nftQuery('x', { observeNft: () => undefined }).staleTime).toBe(30_000)
   })

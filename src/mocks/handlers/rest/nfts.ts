@@ -14,6 +14,7 @@ import type {
 } from '@/contracts'
 import { compare, parse, toString as decimalString } from '@/contracts/decimal'
 import { getDb } from '../../db/store'
+import { getActiveEngine } from '../../scenarios/active'
 import { apiUrl, errorResponse, withScenario } from '../util'
 
 const FEATURED_COUNT = 3
@@ -161,7 +162,8 @@ export const nftsHandlers = [
       const parsed = parseQuery(new URL(request.url).searchParams)
       if (!parsed.ok) return invalid(parsed.fieldErrors)
       const { filters, sort, page, pageSize } = parsed.value
-      const matches = sortNfts(applyFilters(getDb().nfts, filters), sort)
+      const catalog = getActiveEngine().scenario.flows.catalog === 'empty' ? [] : getDb().nfts
+      const matches = sortNfts(applyFilters(catalog, filters), sort)
       const body: ListNftsResponse = {
         items: matches.slice((page - 1) * pageSize, page * pageSize).map(toSummary),
         page,

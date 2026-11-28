@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useRouter } from '@tanstack/react-router'
 import type { ApiError, CartResponse, Collector, Wallet } from '@/contracts'
+import { CATALOG_ANCHOR } from '@/features/catalog/catalog-anchor'
 import { CartError } from '@/features/cart/components/cart-error'
 import { useCart } from '@/features/cart/queries'
 import { orderHref } from '@/features/orders/presentation'
@@ -38,7 +39,7 @@ function Breadcrumb() {
         </li>
         <li aria-hidden>/</li>
         <li>
-          <Link to="/" className={CRUMB_LINK}>
+          <Link to="/" hash={CATALOG_ANCHOR} className={CRUMB_LINK}>
             Mercado
           </Link>
         </li>
@@ -159,7 +160,7 @@ function PaymentContent({ uid, wallets, cart, checkout }: PaymentContentProps) {
         aria-labelledby="collector-title"
         className="flex flex-col gap-5 lg:col-start-1 lg:row-span-2 lg:row-start-1"
       >
-        <h2 id="collector-title" className="text-lg font-bold">
+        <h2 id="collector-title" className="text-base font-bold">
           Perfil do colecionador
         </h2>
         <CollectorForm
@@ -234,7 +235,7 @@ export function PaymentPage({ uid }: { uid: string }) {
   const cart = useCart(['user', uid])
 
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-6 pt-6 pb-10 lg:py-8">
+    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-6 xl:px-0 pt-6 pb-10 lg:py-8">
       <div className="flex items-center gap-4">
         <BackButton />
         <h1 className="text-xl font-bold">

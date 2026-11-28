@@ -18,5 +18,5 @@
     "noUnusedParameters": true,
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "tests", "src/realtime/socket.ts"]
+  "include": ["vite.config.ts", "playwright.config.ts", "tests", "src/realtime/socket.ts", "tools"]
 }

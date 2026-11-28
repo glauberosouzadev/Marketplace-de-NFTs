@@ -16,7 +16,7 @@ export function SortSelect() {
         value={search.sort}
         onValueChange={(sort) => update({ sort: sort as typeof search.sort })}
       >
-        <SelectTrigger aria-labelledby="sort-label" className="w-[220px] lg:w-[240px]">
+        <SelectTrigger aria-labelledby="sort-label" className="max-lg:h-11 w-[220px] lg:w-[240px]">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

@@ -18,7 +18,7 @@ export function NftCard({ nft, priority = false }: NftCardProps) {
         params={{ nftId: nft.id }}
         className="focus-visible:ring-ring focus-visible:ring-offset-background flex flex-col outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
       >
-        <div className="bg-card relative rounded-3xl p-1 md:rounded-none md:p-2">
+        <div className="bg-card relative rounded-3xl px-1 pt-2.5 pb-5 md:rounded-none md:p-2">
           {nft.badges.includes('RARO') && (
             <span className="bg-primary text-primary-foreground absolute top-0 left-0 z-10 px-2 py-1 text-xs font-bold">
               RARO
@@ -32,12 +32,12 @@ export function NftCard({ nft, priority = false }: NftCardProps) {
               height={500}
               loading={priority ? 'eager' : 'lazy'}
               {...(priority ? { fetchPriority: 'high' as const } : {})}
-              className="aspect-[4/5] w-full rounded-[20px] object-cover md:aspect-square md:rounded-xl"
+              className="aspect-square w-full rounded-[20px] object-cover md:rounded-xl"
             />
           ) : (
             <div
               aria-hidden
-              className="bg-muted aspect-[4/5] w-full rounded-[20px] md:aspect-square md:rounded-xl"
+              className="bg-muted aspect-square w-full rounded-[20px] md:rounded-xl"
             />
           )}
         </div>

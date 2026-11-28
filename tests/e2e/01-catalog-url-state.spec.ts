@@ -162,6 +162,30 @@ test.describe('@main E2E-01 catálogo com estado na URL', () => {
     for (const name of names) expect(name).toContain('Golden')
   })
 
+  test('clique na aba troca a lista e a URL', async ({ page }) => {
+    await loadCatalog(page, '/')
+    const before = await cardNames(page).allTextContents()
+
+    await page.getByRole('tab', { name: 'Em alta' }).click()
+
+    await expect(page.getByRole('tab', { name: 'Em alta' })).toHaveAttribute('aria-selected', 'true')
+    await expect.poll(() => search(page).get('tab')).toBe('trending')
+    await expect.poll(() => cardNames(page).allTextContents()).not.toEqual(before)
+  })
+
+  test('seta direita ativa a aba seguinte sem Enter', async ({ page }) => {
+    await loadCatalog(page, '/')
+    await page.getByRole('tab', { name: 'Todos os NFTs' }).focus()
+
+    await page.keyboard.press('ArrowRight')
+
+    await expect(page.getByRole('tab', { name: 'Novos lançamentos' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+    await expect.poll(() => search(page).get('tab')).toBe('new')
+  })
+
   test('aba, coleção, rede e preço combinados geram uma consulta e voltam à página 1', async ({
     page,
   }) => {

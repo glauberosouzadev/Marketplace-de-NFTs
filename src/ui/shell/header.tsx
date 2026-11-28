@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { LogIn, Search, ShoppingCart } from 'lucide-react'
 import { useSession } from '@/features/session/queries'
+import { CATALOG_ANCHOR } from '@/features/catalog/catalog-anchor'
 import { SearchField } from '@/features/catalog/components/search-field'
 import { cn } from '@/lib/cn'
 import { CartBadge } from './cart-badge'
@@ -42,13 +43,19 @@ export function Header() {
         <nav aria-label="Principal" className="flex h-full items-center gap-10">
           <Link
             to="/"
-            activeOptions={{ exact: true, includeSearch: false }}
+            activeOptions={{ exact: true, includeSearch: false, includeHash: true }}
             className={linkClass}
             activeProps={{ 'aria-current': 'page', className: cn(linkClass, activeClass) }}
           >
             Início
           </Link>
-          <Link to="/" className={linkClass}>
+          <Link
+            to="/"
+            hash={CATALOG_ANCHOR}
+            activeOptions={{ exact: true, includeSearch: false, includeHash: true }}
+            className={linkClass}
+            activeProps={{ 'aria-current': 'page', className: cn(linkClass, activeClass) }}
+          >
             Mercado
           </Link>
           {linksAfterMarket.map((label) => (
@@ -90,6 +97,7 @@ export function Header() {
             <Link
               to="/login"
               search={search}
+              resetScroll={false}
               className="bg-primary text-primary-foreground hover:bg-price focus-visible:ring-ring focus-visible:ring-offset-background flex h-[35px] items-center gap-2 rounded-md px-3 text-sm font-bold outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
             >
               <LogIn aria-hidden className="size-4" />

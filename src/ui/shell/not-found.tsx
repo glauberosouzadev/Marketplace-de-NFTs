@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router'
+import { usePageMeta } from '@/lib/use-page-meta'
 
 export function NotFound() {
+  usePageMeta('Página não encontrada', 'O endereço que você tentou abrir não existe no Kurio.')
   return (
     <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center justify-center gap-6 px-6 py-24 text-center">
       <p aria-hidden className="text-price text-6xl font-bold">

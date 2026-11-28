@@ -107,7 +107,7 @@ test.describe('@main E2E-05 carrinho, cupom e merge no login', () => {
     await addFromDetail(page, NFT_A, 2)
     await openCart(page)
     await expect(value(page, 'Subtotal')).toHaveText('2.38 ETH')
-    await expect(value(page, 'Desconto do lançamento')).toHaveText('(-) 00.00')
+    await expect(value(page, 'Desconto do lançamento')).toHaveText('(-) 0 ETH')
     await expect(value(page, 'Total')).toHaveText('2.3825 ETH')
 
     const field = summary(page).getByLabel('Código promocional')
@@ -116,14 +116,14 @@ test.describe('@main E2E-05 carrinho, cupom e merge no login', () => {
     await field.fill('EXPIRADO20')
     await apply.click()
     await expect(summary(page).getByRole('alert')).toHaveText('Este cupom expirou.')
-    await expect(value(page, 'Desconto do lançamento')).toHaveText('(-) 00.00')
+    await expect(value(page, 'Desconto do lançamento')).toHaveText('(-) 0 ETH')
     await expect(value(page, 'Total')).toHaveText('2.3825 ETH')
 
     await field.fill('PAUSADO15')
     await expect(summary(page).getByText('Este cupom expirou.')).toHaveCount(0)
     await apply.click()
     await expect(summary(page).getByRole('alert')).toHaveText('Cupom inválido.')
-    await expect(value(page, 'Desconto do lançamento')).toHaveText('(-) 00.00')
+    await expect(value(page, 'Desconto do lançamento')).toHaveText('(-) 0 ETH')
     await expect(value(page, 'Total')).toHaveText('2.3825 ETH')
 
     await field.fill('KURIO10')
@@ -137,7 +137,7 @@ test.describe('@main E2E-05 carrinho, cupom e merge no login', () => {
 
     await summary(page).getByRole('button', { name: 'Remover cupom' }).click()
     await expect(summary(page).getByLabel('Código promocional')).toBeVisible()
-    await expect(value(page, 'Desconto do lançamento')).toHaveText('(-) 00.00')
+    await expect(value(page, 'Desconto do lançamento')).toHaveText('(-) 0 ETH')
     await expect(value(page, 'Total')).toHaveText('2.3825 ETH')
   })
 

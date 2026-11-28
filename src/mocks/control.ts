@@ -86,3 +86,7 @@ export function installMockControl(): void {
   }
   Object.assign(window, { __kurioMock: control })
 }
+
+export function getMockControl(): MockControl | undefined {
+  return (window as Window & { __kurioMock?: MockControl }).__kurioMock
+}

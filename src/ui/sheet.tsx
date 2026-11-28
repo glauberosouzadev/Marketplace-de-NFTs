@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react'
 import { Dialog as SheetPrimitive } from 'radix-ui'
 import { XIcon } from 'lucide-react'
 import { cn } from '@/lib/cn'
+import { useTriggerFocusReturn } from '@/lib/use-focus-return'
 import { keepOpenOnNotices } from './notices-region'
 
 const Sheet = SheetPrimitive.Root
@@ -24,8 +25,11 @@ function SheetContent({
   children,
   side = 'right',
   onInteractOutside,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   ...props
 }: SheetContentProps) {
+  const focus = useTriggerFocusReturn()
   return (
     <SheetPrimitive.Portal>
       <SheetPrimitive.Overlay
@@ -41,6 +45,14 @@ function SheetContent({
         )}
         onInteractOutside={keepOpenOnNotices(onInteractOutside)}
         {...props}
+        onOpenAutoFocus={(event) => {
+          focus.onOpenAutoFocus()
+          onOpenAutoFocus?.(event)
+        }}
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event)
+          if (!event.defaultPrevented) focus.onCloseAutoFocus(event)
+        }}
       >
         {children}
         <SheetPrimitive.Close className="text-muted-foreground hover:text-foreground focus-visible:ring-ring focus-visible:ring-offset-card absolute top-4 right-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2">

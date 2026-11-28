@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useRef } from 'react'
 import type { Scope } from '@/app/query-keys'
 import type { CartResponse } from '@/contracts'
 import { CheckoutCta } from '@/features/quote/components/checkout-cta'
@@ -7,8 +7,9 @@ import { OrderSummary } from '@/features/quote/components/order-summary'
 import { SummaryError } from '@/features/quote/components/summary-error'
 import { SummarySkeleton } from '@/features/quote/components/summary-skeleton'
 import { useQuote } from '@/features/quote/queries'
-import { hasBlockingIssue } from '@/features/quote/presentation'
+import { checkoutBlockReason, hasBlockingIssue } from '@/features/quote/presentation'
 import { BackButton } from '@/ui/shell/back-button'
+import { useNoticesOffset } from '@/ui/shell/use-notices-offset'
 import { currentCartScope } from '../mutations'
 import { useCart } from '../queries'
 import { CartEmpty } from './cart-empty'
@@ -35,6 +36,11 @@ function QuoteSummary({ scope, cart }: { scope: Scope; cart: CartResponse }) {
       <CheckoutCta
         disabled={empty || !quote.data || blocked}
         describedBy={blocked ? issuesId : undefined}
+        reason={checkoutBlockReason({
+          empty,
+          pending: quote.isPending,
+          hasQuote: Boolean(quote.data),
+        })}
       />
     </>
   )
@@ -43,8 +49,11 @@ function QuoteSummary({ scope, cart }: { scope: Scope; cart: CartResponse }) {
 /** Sheet inferior no mobile/tablet (PNG); coluna lateral a partir de lg (SDD-12). */
 function SummaryPanel({ scope, cart }: { scope: Scope; cart: CartResponse | undefined }) {
   const titleId = useId()
+  const barRef = useRef<HTMLElement>(null)
+  useNoticesOffset(barRef)
   return (
     <section
+      ref={barRef}
       aria-labelledby={titleId}
       className="bg-card sticky bottom-0 z-30 -mx-6 mt-auto flex flex-col gap-5 rounded-t-3xl px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:static lg:mx-0 lg:mt-0 lg:rounded-md lg:p-6"
     >
@@ -57,7 +66,10 @@ function SummaryPanel({ scope, cart }: { scope: Scope; cart: CartResponse | unde
         <>
           <CouponField appliedCode={undefined} applyDisabled />
           <SummarySkeleton />
-          <CheckoutCta disabled />
+          <CheckoutCta
+            disabled
+            reason={checkoutBlockReason({ empty: false, pending: true, hasQuote: false })}
+          />
         </>
       )}
     </section>
@@ -69,7 +81,7 @@ export function CartPage() {
   const { data, isPending, refetch } = useCart(scope)
 
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-4 px-6 pt-6 lg:py-10">
+    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-4 px-6 xl:px-0 pt-6 lg:py-10">
       <div className="relative flex items-center justify-center lg:justify-start">
         <div className="absolute left-0">
           <BackButton />

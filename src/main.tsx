@@ -20,6 +20,13 @@ async function bootstrap(): Promise<void> {
   const realtime = await import('@/realtime/socket')
   realtime.connectPersistedRealtime()
   if (env.enableMocks) realtime.exposeRealtimeForTests()
+  if (env.enableMocks) {
+    const { isPanelEnabled } = await import('@/mocks/panel/actions')
+    if (isPanelEnabled(window.location.search)) {
+      const { mountScenarioPanel } = await import('@/mocks/panel/mount')
+      mountScenarioPanel()
+    }
+  }
 
   app.render(
     <StrictMode>

@@ -21,6 +21,13 @@ async function openHome(page: Page): Promise<void> {
   await expect(heart(page)).toBeVisible()
 }
 
+/** O PUT precisa chegar ao banco do mock antes de qualquer recarga de página (goto aborta o pedido em voo). */
+async function waitForFavoritePersisted(page: Page): Promise<void> {
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('kurio-mock:favorites') ?? ''))
+    .toContain('nft-')
+}
+
 /** Favorita o primeiro card do catálogo e devolve o nome do NFT. */
 async function favoriteFirst(page: Page): Promise<string> {
   const button = heart(page)
@@ -31,10 +38,7 @@ async function favoriteFirst(page: Page): Promise<string> {
     'aria-pressed',
     'true',
   )
-  // O PUT precisa chegar ao banco do mock antes de qualquer recarga de página.
-  await expect
-    .poll(() => page.evaluate(() => localStorage.getItem('kurio-mock:favorites') ?? ''))
-    .toContain('nft-')
+  await waitForFavoritePersisted(page)
   return name
 }
 
@@ -44,8 +48,9 @@ async function openFavorites(page: Page): Promise<void> {
 }
 
 test.beforeEach(async ({ page }) => {
-  await gotoApp(page, '/')
-  await page.evaluate(() => window.__kurioMock?.reset())
+  // `?reset=1` limpa o banco do mock na própria carga; `__kurioMock.reset()` recarrega em seguida e
+  // essa recarga assíncrona atropelava a navegação seguinte do teste.
+  await gotoApp(page, '/?reset=1')
 })
 
 test.describe('@main @responsive E2E-04 favoritos', () => {
@@ -101,6 +106,7 @@ test.describe('@main @responsive E2E-04 favoritos', () => {
     await expect(
       page.getByRole('button', { name: `Remover ${name} dos favoritos` }),
     ).toHaveAttribute('aria-pressed', 'true')
+    await waitForFavoritePersisted(page)
     await openFavorites(page)
     await expect(page.getByRole('link', { name: new RegExp(name) }).first()).toBeVisible()
   })
@@ -122,7 +128,7 @@ test.describe('@main @responsive E2E-04 favoritos', () => {
     await login(page)
     await openHome(page)
     await favoriteFirst(page)
-    // Sem "Sair" no mobile (FR-43): encerra a sessão local; o banco do mock vive no localStorage.
+    // Encerra a sessão local sem passar pela UI; o banco do mock vive no localStorage.
     await page.evaluate(() => localStorage.removeItem('kurio:session'))
     await login(page, BRUNO)
 

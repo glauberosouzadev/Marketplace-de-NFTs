@@ -95,7 +95,7 @@ export function ProfileForm({ uid, profile }: { uid: string; profile: Profile })
   const { control } = form
   return (
     <Form {...form}>
-      <form onSubmit={submit} noValidate className="grid gap-x-8 gap-y-5 md:grid-cols-2">
+      <form onSubmit={submit} noValidate className="grid gap-x-8 gap-y-8 md:grid-cols-2">
         <ProfileField control={control} name="displayName" label="Nome de exibição" />
         <ProfileField control={control} name="username" label="Nome de usuário" />
         <ProfileField

@@ -1,0 +1,14 @@
+{
+  "pages": [
+    { "name": "inicio", "path": "/?panel=0" },
+    { "name": "detalhe", "path": "/nft/nft-001?panel=0" }
+  ],
+  "profiles": [
+    { "name": "mobile", "flags": [] },
+    { "name": "desktop", "flags": ["--preset=desktop"] }
+  ],
+  "runs": 3,
+  "chromeFlags": "--headless=new",
+  "targets": { "performance": 90, "accessibility": 95, "best-practices": 95, "seo": 90 },
+  "previewPort": 4173
+}

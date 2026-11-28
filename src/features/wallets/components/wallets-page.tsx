@@ -13,7 +13,7 @@ export function WalletsPage({ uid, returnTo }: { uid: string; returnTo: string |
   const { data, isPending, refetch } = useWallets(uid)
 
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-6 pt-6 pb-10 lg:grid lg:flex-none lg:grid-cols-[336px_minmax(0,1fr)] lg:items-start lg:gap-x-8 lg:py-8">
+    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-6 xl:px-0 pt-6 pb-10 lg:grid lg:flex-none lg:grid-cols-[310px_minmax(0,1fr)] lg:items-start lg:gap-x-7 lg:py-8">
       <h1 className="sr-only">Carteiras</h1>
       <div className="flex items-center lg:hidden">
         <BackButton />
